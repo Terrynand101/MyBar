@@ -23,6 +23,7 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    scrollbar-shadow-color: black;
 
 }
 
@@ -40,7 +41,7 @@ body{
 
 .conteudo{
     background-color: rgb(255, 255, 255);
-    padding: 20px 30px;
+    padding: 20px 100px;
     margin: auto;
     width: 400px;
     height: 300px;
