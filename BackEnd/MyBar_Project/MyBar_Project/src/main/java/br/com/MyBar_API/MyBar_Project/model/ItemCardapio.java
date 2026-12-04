@@ -8,6 +8,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -26,6 +28,18 @@ public class ItemCardapio {
 	@Column(name="descricao", length=45, nullable=true)
 	private String descricao;
 	
+	@ManyToOne
+	@JoinColumn(name = "tipo_item_id", nullable = false)
+	private TipoItem tipoItem;
+	
+	public TipoItem getTipoItem() {
+		return tipoItem;
+	}
+
+	public void setTipoItem(TipoItem tipoItem) {
+		this.tipoItem = tipoItem;
+	}
+
 	public Integer getId() {
 		return id;
 	}

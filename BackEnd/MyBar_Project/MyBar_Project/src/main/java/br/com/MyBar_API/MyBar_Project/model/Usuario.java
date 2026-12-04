@@ -20,7 +20,8 @@ public class Usuario {
 	@Column(name="id")
 	private Integer id;
 	
-	@Column(name="codigo", length=4, nullable=true)
+
+
 	private String codigo;
 	
 	@Column(name="senha", columnDefinition="TEXT", nullable=true)
