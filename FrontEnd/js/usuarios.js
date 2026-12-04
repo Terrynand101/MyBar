@@ -22,10 +22,53 @@ modal.addEventListener("click", (event) => {
     if (event.target === modal) fecharModal();
 })
 
+/* Object { codigo: "1234", nome: "fasd", "tipo": "administrador", email: "fdsa@fas.afas", senha: "fasd" }*/
+
+function validarDados(dados) {
+    erros = []
+
+    if (!dados.codigo || dados.codigo.trim() === "") {
+        erros.push("Campo codigo deve estar preenchido")
+    }else if (!/^\d{4}$/.test(dados.codigo)) {
+        erros.push("O codigo detve ter exatamente 4 digitos.");
+    }
+
+    if (!dados.nome || dados.nome.trim() === "") {
+        erros.push("Campo nome deve estar preenchido")
+    } else if (dados.nome.length > 255) {
+        erros.push("O nome deve ter menos de 255 letras");
+    }
+
+    if (!dados.tipo) {
+        erros.push("Escolha o tipo de usuario.");
+    }
+
+    if (!dados.email || dados.email.trim() === "") {
+        erros.push("Campo email deve estar preenchido")
+    }else if (!dados.email.includes("@")) {
+        erros.push("Informe um e-mail valido");
+    }
+
+    if (!dados.senha || dados.senha.trim() === "") {
+        erros.push("Campo senha deve estar preenchido")
+    }else if (!/^\d{4}$/.test(dados.senha)) {
+        erros.push("A senha detve ter exatamente 4 digitos.");
+    }
+
+    return erros
+}
+
 form.addEventListener("submit", (event) => {
     event.preventDefault();
     const dados = Object.fromEntries(new FormData(form));
-    console.log(dados);
+    
+    const erros = validarDados(dados);
+    if (erros.length > 0) {
+        alert(erros.join("\n\n"));
+        return;
+    }
+
+    console.log(dados)
     fecharModal();
 })
 
