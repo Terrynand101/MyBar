@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <script src="js/menu.js" defer></script>
+    <script src="js/contas.js" defer></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modals.css">
+</head>
+<body>
+    <button id="btn-abrir">Nova Conta</button>
+
+    <div class="cadastro_modal" id="cadastro_modal">
+        <div class="conteudo_modal">
+            <h2>Nova Conta</h2>
+            <span class="close" id="btn-fechar">&times;</span>
+            <form id="form_usuario">
+                <input type="text" name="cpf" placeholder="cpf">
+                <input type="text" name="nome" placeholder="nome">
+                <input type="text" name="celular" placeholder="nº de celular">
+                <select name="tipo">
+                    <option value="MASCULINO">Masculino</option>
+                    <option value="FEMININO">Femenino</option>
+                </select>
+                <input type="text" name="n_conta" placeholder="nº da conta">
+                <input type="text" name="c_garcom" placeholder="codigo do garçom">
+                <input type="password" name="password" placeholder="senha">
+                <button class="cadastrar">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

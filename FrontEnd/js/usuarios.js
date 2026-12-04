@@ -22,8 +22,6 @@ modal.addEventListener("click", (event) => {
     if (event.target === modal) fecharModal();
 })
 
-/* Object { codigo: "1234", nome: "fasd", "tipo": "administrador", email: "fdsa@fas.afas", senha: "fasd" }*/
-
 function validarDados(dados) {
     erros = []
 

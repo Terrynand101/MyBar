@@ -1,5 +1,6 @@
 const LINKS = [
     {href: "index.html", texto: "Home"},
+    {href: "contas.html", texto: "Contas"},
     {href: "usuarios.html", texto: "Usuarios"}
 ];
 
