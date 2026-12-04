@@ -23,7 +23,7 @@ public class TipoItem {
 	@Column(name="descricao", length=45, nullable=true)
 	private String descricao;
 	
-	@Column(name="descricao", nullable=true)
+	@Column(name="gorjeta", nullable=true)
 	private BigDecimal gorjeta;
 	
 	@Column(name="cozinha", nullable=true)
