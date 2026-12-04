@@ -6,9 +6,11 @@
 
 h1{
     color: white;
-    font-size: 50px;
+    font-size: 4em;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin: 10px;
 }
+
 h2{
     color: black;
     font-size: 40px;
@@ -24,7 +26,6 @@ body{
     justify-content: center;
     align-items: center;
     scrollbar-shadow-color: black;
-
 }
 
 
@@ -36,7 +37,6 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    
 }
 
 .conteudo{
@@ -55,7 +55,7 @@ body{
     
 }
 
-.cadastrar{
+button {
     color: black;
     background-color: lightblue;
     padding: 10px;
