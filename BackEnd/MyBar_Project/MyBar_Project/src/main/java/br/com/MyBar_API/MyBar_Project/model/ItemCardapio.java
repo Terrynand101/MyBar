@@ -22,10 +22,10 @@ public class ItemCardapio {
 	@Column(name="id")
 	private Integer id;
 	
-	@Column(name="codigo", length=4, nullable=true)
+	@Column(name="codigo", length=4, nullable=false)
 	private String codigo;
 	
-	@Column(name="descricao", length=45, nullable=true)
+	@Column(name="descricao", length=45, nullable=false)
 	private String descricao;
 	
 	@ManyToOne

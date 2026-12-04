@@ -20,22 +20,32 @@ public class Usuario {
 	@Column(name="id")
 	private Integer id;
 	
-
-
+	@Column(name="codigo", length=4, nullable=false)
 	private String codigo;
 	
-	@Column(name="senha", columnDefinition="TEXT", nullable=true)
+	@Column(name="senha", columnDefinition="TEXT", nullable=false)
 	private String senha;
 	
 	@Enumerated(EnumType.STRING)
 	@Column(name="tipo", length=45, nullable=false)
 	private TipoUsuario tipo;
 	
-	@Column(name="nome", length=45, nullable=true)
+	@Column(name="nome", length=45, nullable=false)
 	private String nome;
 	
-	@Column(name="email", length=45, nullable=true)
+	@Column(name="email", length=45, nullable=false)
 	private String email;
+	
+	@Column(name="ativo", nullable=false)
+	private boolean ativo = true;
+
+	public boolean isAtivo() {
+		return ativo;
+	}
+
+	public void setAtivo(boolean ativo) {
+		this.ativo = ativo;
+	}
 
 	public Integer getId() {
 		return id;

@@ -17,19 +17,19 @@ public class TipoItem {
 	@Column(name="id")
 	private Integer id;
 	
-	@Column(name="codigo", length=4, nullable=true)
+	@Column(name="codigo", length=4, nullable=false)
 	private String codigo;
 	
-	@Column(name="descricao", length=45, nullable=true)
+	@Column(name="descricao", length=45, nullable=false)
 	private String descricao;
 	
-	@Column(name="gorjeta", nullable=true)
+	@Column(name="gorjeta", nullable=false)
 	private BigDecimal gorjeta;
 	
-	@Column(name="cozinha", nullable=true)
+	@Column(name="cozinha", nullable=false)
 	private boolean cozinha;
 	
-	@Column(name="ativo", nullable=true)
+	@Column(name="ativo", nullable=false)
 	private boolean ativo;
 
 	public Integer getId() {

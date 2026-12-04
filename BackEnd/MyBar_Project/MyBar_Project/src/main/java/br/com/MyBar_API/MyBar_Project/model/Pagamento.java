@@ -24,10 +24,10 @@ public class Pagamento {
 	@Column(name="forma", length=45, nullable=false)
 	private FormaPagamento forma;
 	
-	@Column(name="valor", nullable=true)
+	@Column(name="valor", nullable=false)
 	private BigDecimal valor;
 	
-	@Column(name="ativo", nullable=true)
+	@Column(name="ativo", nullable=false)
 	private boolean ativo;
 
 	public Integer getId() {
