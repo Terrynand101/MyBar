@@ -10,6 +10,18 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <form id="form_pesquisa" class="form_pesquisa">
+        <input type="text" id="busca_nome" placeholder="pesquisar por nome" maxlength="255">
+        <select id="busca_tipo">
+            <option value="">Todos os tipos</option>
+            <option value="ADMINISTRADOR">Administrador</option>
+            <option value="COZINHA">Cozinha</option>
+            <option value="GARCOM">Garçom</option>
+            <option value="ATENDENTE">Atendente</option>
+        </select>
+        <button type="submit">pesquisar</button>
+    </form>
+
     <button id="btn-abrir">Cadastrar Usuario</button>
 
     <div class="cadastro_modal" id="cadastro_modal">
@@ -22,7 +34,7 @@
                 <select name="tipo de conta">
                     <option value="administrador">Administrador</option>
                     <option value="cozinha">Cozinha</option>
-                    <option value="garcom">Garçon</option>
+                    <option value="garcom">Garçom</option>
                     <option value="atendente">Atendente</option>
                 </select>
                 <input type="email" name="email" placeholder="email">
@@ -32,9 +44,9 @@
         </div>
     </div>
 
-    <h2>Usuarios</h2>
     <div class="tabela_scroll">
         <table>
+            <h2>Usuarios</h2>
             <thead>
                 <tr>
                     <th>Código</th>

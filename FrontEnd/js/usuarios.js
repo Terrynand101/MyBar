@@ -42,7 +42,33 @@ const ROTULOS_TIPO = {
 let usuarios = [
     { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
     { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
-    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true }
+    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
+    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
+    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
+    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
+    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
+    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
+    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
+    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
+    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
+    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
+    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
+    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
+    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
+    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
+    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
+    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
+    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
+    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
+    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
+    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
+    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
+    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
+    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
+    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
+    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
+    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
+    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true }
 ];
 
 const tabela = document.getElementById("tabela_usuarios");
@@ -71,3 +97,27 @@ function listar() {
 }
 
 listar();
+
+// pesquisa
+
+const formPesquisa = document.getElementById("form_pesquisa");
+const buscaNome = document.getElementById("busca_nome");
+const tipoSelecionado = document.getElementById("busca_tipo");
+
+function pesquisar () {
+    const nome = buscaNome.value.trim().toLowerCase();
+    const tipo = tipoSelecionado.value;
+
+    const resultado = usuarios
+        .filter(u => u.ativo !== false)
+        .filter(u => u.nome.toLowerCase().includes(nome))
+        .filter(u => tipo === "" || u.tipo === tipo)
+        .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+
+    desenharTabela(resultado)
+}
+
+formPesquisa.addEventListener("submit", (event) => {
+    event.preventDefault();
+    pesquisar();
+})
