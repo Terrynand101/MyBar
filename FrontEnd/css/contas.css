@@ -1,0 +1,22 @@
+.tabela_scroll {
+    min-width: 100vw;
+    padding: 10px;
+    overflow-x: auto; 
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%; 
+    background: white; 
+}
+
+th, td { 
+    padding: 8px 12px; 
+    border-bottom: 1px solid #ccc; 
+    text-align: left; 
+}
+
+td button {
+    margin-right: 4px; 
+    cursor: pointer;
+}
