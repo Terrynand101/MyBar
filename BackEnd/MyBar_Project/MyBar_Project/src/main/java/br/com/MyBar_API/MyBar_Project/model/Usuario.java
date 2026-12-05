@@ -12,7 +12,6 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name="usuario")
-
 public class Usuario {
 	
 	@Id
@@ -30,7 +29,7 @@ public class Usuario {
 	@Column(name="tipo", length=45, nullable=false)
 	private TipoUsuario tipo;
 	
-	@Column(name="nome", length=45, nullable=false)
+	@Column(name="nome", length=255, nullable=false)
 	private String nome;
 	
 	@Column(name="email", length=45, nullable=false)

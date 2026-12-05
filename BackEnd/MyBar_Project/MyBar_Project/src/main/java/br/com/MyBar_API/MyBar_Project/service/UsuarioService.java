@@ -18,7 +18,7 @@ private UsuarioInterface repository;
 	}
 	
 	public List<Usuario> listarUsuario(){
-		List<Usuario> lista= repository.findAll();
+		List<Usuario> lista=repository.findAll();
 		return lista;
 		
 	}

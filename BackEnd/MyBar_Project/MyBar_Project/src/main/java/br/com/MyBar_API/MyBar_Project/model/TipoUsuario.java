@@ -5,7 +5,7 @@ public enum TipoUsuario {
 	ADMINISTRADOR("Administrador"),
     COZINHA("Cozinha"),
     GARCOM("Garçom"),
-    ATENDENTE_BALCAO("Atendente Balcão");
+    ATENDENTE("Atendente");
 
     private final String descricao;
 

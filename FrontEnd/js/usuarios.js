@@ -28,7 +28,7 @@ function validarDados(dados) {
     if (!dados.codigo || dados.codigo.trim() === "") {
         erros.push("Campo codigo deve estar preenchido")
     }else if (!/^\d{4}$/.test(dados.codigo)) {
-        erros.push("O codigo detve ter exatamente 4 digitos.");
+        erros.push("O codigo deve ter exatamente 4 digitos.");
     }
 
     if (!dados.nome || dados.nome.trim() === "") {
