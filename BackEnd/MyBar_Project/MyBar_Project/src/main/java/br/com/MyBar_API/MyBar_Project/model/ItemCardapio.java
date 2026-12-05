@@ -22,15 +22,21 @@ public class ItemCardapio {
 	@Column(name="id")
 	private Integer id;
 	
-	@Column(name="codigo", length=4, nullable=false)
+	@Column(name="codigo", length=4, nullable=false, unique=true)
 	private String codigo;
 	
 	@Column(name="descricao", length=45, nullable=false)
 	private String descricao;
 	
+	@Column(name="valor", nullable=false)
+	private BigDecimal valor;
+	
 	@ManyToOne
 	@JoinColumn(name = "tipo_item_id", nullable = false)
 	private TipoItem tipoItem;
+	
+	@Column(name="ativo", nullable=false)
+	private boolean ativo=true;
 	
 	public TipoItem getTipoItem() {
 		return tipoItem;
@@ -72,8 +78,6 @@ public class ItemCardapio {
 		this.valor = valor;
 	}
 
-	@Column(name="valor", nullable=true)
-	private BigDecimal valor;
 	
 	
 

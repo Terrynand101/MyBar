@@ -17,7 +17,7 @@ public class TipoItem {
 	@Column(name="id")
 	private Integer id;
 	
-	@Column(name="codigo", length=4, nullable=false)
+	@Column(name="codigo", length=4, nullable=false, unique=true)
 	private String codigo;
 	
 	@Column(name="descricao", length=45, nullable=false)
@@ -30,7 +30,7 @@ public class TipoItem {
 	private boolean cozinha;
 	
 	@Column(name="ativo", nullable=false)
-	private boolean ativo;
+	private boolean ativo=true;
 
 	public Integer getId() {
 		return id;

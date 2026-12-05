@@ -13,22 +13,23 @@ import jakarta.persistence.Table;
 @Table(name="cliente")
 public class Cliente {
 	
+	
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	@Column(name="id")
 	private Integer id;
 	
-	@Column(name="nome", length=45, nullable=false)
+	@Column(name="nome", length=255, nullable=false)
 	private String nome;
 	
-	@Column(name="cpf", length=45, nullable=false)
+	@Column(name="cpf", length=45, nullable=false, unique=true)
 	private String cpf;
 	
-	@Column(name="cpf", length=45, nullable=false)
+	@Column(name="celular", length=45, nullable=false)
 	private String celular;
 	
 	@Enumerated(EnumType.STRING)
-	@Column(name="tipo", length=45, nullable=false)
+	@Column(name="sexo", length=45, nullable=false)
 	private Sexo sexo;
 
 	public Integer getId() {

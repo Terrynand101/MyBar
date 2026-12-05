@@ -3,7 +3,7 @@ package br.com.MyBar_API.MyBar_Project.model;
 public enum StatusConta {
 	
 	ABERTA("aberta"),
-	FECHADO("fechada");
+	FECHADA("fechada");
 	
 	private final String status;
 	
