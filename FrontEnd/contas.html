@@ -10,24 +10,36 @@
     <link rel="stylesheet" href="css/modals.css">
 </head>
 <body>
+    <form id="form_pesquisa" class="form_pesquisa">
+        <input type="text" id="busca_nome" placeholder="pesquisar por nome" maxlength="255">
+        <select id="busca_tipo">
+            <option value="">Todos os tipos</option>
+            <option value="ADMINISTRADOR">Administrador</option>
+            <option value="COZINHA">Cozinha</option>
+            <option value="GARCOM">Garçom</option>
+            <option value="ATENDENTE">Atendente</option>
+        </select>
+        <button type="submit">pesquisar</button>
+    </form>
+
     <button id="btn-abrir">Nova Conta</button>
 
     <div class="cadastro_modal" id="cadastro_modal">
         <div class="conteudo_modal">
             <h2>Nova Conta</h2>
             <span class="close" id="btn-fechar">&times;</span>
-            <form id="form_usuario">
-                <input type="text" name="cpf" placeholder="cpf">
-                <input type="text" name="nome" placeholder="nome">
+            <form id="form_conta">
+                <input type="text" name="cpf" placeholder="cpf" required>
+                <input type="text" name="nome" placeholder="nome" required>
                 <input type="text" name="celular" placeholder="nº de celular">
-                <select name="tipo">
+                <select name="sexo" required>
                     <option value="MASCULINO">Masculino</option>
-                    <option value="FEMININO">Femenino</option>
+                    <option value="FEMININO">Feminino</option>
                 </select>
-                <input type="text" name="n_conta" placeholder="nº da conta">
-                <input type="text" name="c_garcom" placeholder="codigo do garçom">
-                <input type="password" name="password" placeholder="senha">
-                <button class="cadastrar">Cadastrar</button>
+                <input type="number" name="numero" placeholder="nº da conta" required>
+                <input type="text" name="codigoGarcom" placeholder="código do garçom" required>
+                <input type="password" name="senhaGarcom" placeholder="senha do garçom" required>
+                <button type="submit" class="cadastrar">Cadastrar</button>
             </form>
         </div>
     </div>

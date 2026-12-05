@@ -1,5 +1,4 @@
 // tela de cadastro
-
 const modal = document.getElementById("cadastro_modal");
 const btnAbrir = document.getElementById("btn-abrir");
 const btnFechar = document.getElementById("btn-fechar");
@@ -7,7 +6,6 @@ const form = document.getElementById("form_usuario");
 
 function abrirModal() {
     modal.style.display = "flex";
-    console.log("teste")
 }
 
 function fecharModal() {
@@ -22,6 +20,7 @@ modal.addEventListener("click", (event) => {
     if (event.target === modal) fecharModal();
 })
 
+// validacao dos dados
 function validarDados(dados) {
     erros = []
 
@@ -56,7 +55,8 @@ function validarDados(dados) {
     return erros
 }
 
-form.addEventListener("submit", (event) => {
+// post para cadastro de usuario
+form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const dados = Object.fromEntries(new FormData(form));
     
@@ -66,11 +66,30 @@ form.addEventListener("submit", (event) => {
         return;
     }
 
-    console.log(dados)
-    fecharModal();
-})
+    const corpo = {
+        codigo: dados.codigo.trim(),
+        nome: dados.nome.trim(),
+        tipo: dados.tipo,
+        email: dados.email.trim(),
+        senha: dados.senha
+    };
 
-// mostrar usuarios
+    try {
+        const resposta = await fetch(`${API_URL}/usuarios`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json"},
+            body: JSON.stringify(corpo)
+        });
+        if (!resposta.ok) {
+            throw new Error(`Erro ${resposta.status}: ${await resposta.text()}`);
+        }
+        fecharModal();
+        carregar()
+    } catch (erro) {
+        console.log(erro);
+        alert("Nao foi possivel cadastrar o usuario");
+    }
+});
 
 const ROTULOS_TIPO = {
     ADMINISTRADOR: "Administrador",
@@ -79,41 +98,9 @@ const ROTULOS_TIPO = {
     ATENDENTE: "Atendente"
 };
 
-// dados de teste
-let usuarios = [
-    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
-    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
-    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
-    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
-    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
-    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
-    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
-    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
-    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
-    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
-    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
-    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
-    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
-    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
-    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
-    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
-    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
-    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
-    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
-    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
-    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
-    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
-    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
-    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
-    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
-    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true },
-    { codigo: 30, nome: "Maria Alice", tipo: "COZINHA", email: "maria@bar.com", ativo: true },
-    { codigo: 10, nome: "João Limão", tipo: "GARCOM", email: "joao@limao.com", ativo: true },
-    { codigo: 20, nome: "Raimundo Moura", tipo: "ATENDENTE", email: "rai@bar.com", ativo: true }
-];
-
 const tabela = document.getElementById("tabela_usuarios");
 
+// mostrar usuarios
 function desenharTabela(lista) {
     tabela.innerHTML = "";
 
@@ -130,17 +117,7 @@ function desenharTabela(lista) {
     }
 }
 
-function listar() {
-    const ordenados = usuarios
-        .filter(i => i.ativo)
-        .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
-    desenharTabela(ordenados);
-}
-
-listar();
-
-// pesquisa
-
+// pesquisa e ordena os usuarios
 const formPesquisa = document.getElementById("form_pesquisa");
 const buscaNome = document.getElementById("busca_nome");
 const tipoSelecionado = document.getElementById("busca_tipo");
@@ -162,3 +139,20 @@ formPesquisa.addEventListener("submit", (event) => {
     event.preventDefault();
     pesquisar();
 })
+
+let usuarios = [];
+
+// get usuarios da api
+async function carregar() {
+    try {
+        const resposta = await fetch(`${API_URL}/usuarios`);
+        if (!resposta.ok) throw new Error(`Erro ${resposta.status}`);
+        usuarios = await resposta.json();
+        pesquisar();
+    } catch (erro) {
+        console.log(erro);
+        alert("Não foi possivel carregar os usuarios")
+    }
+}
+
+carregar()
