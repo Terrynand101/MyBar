@@ -80,6 +80,10 @@ form.addEventListener("submit", async (event) => {
             headers: { "Content-Type": "application/json"},
             body: JSON.stringify(corpo)
         });
+        if (resposta.status === 409) {
+            alert("Já existe um usuário com esse código.");
+            return;
+        }
         if (!resposta.ok) {
             throw new Error(`Erro ${resposta.status}: ${await resposta.text()}`);
         }

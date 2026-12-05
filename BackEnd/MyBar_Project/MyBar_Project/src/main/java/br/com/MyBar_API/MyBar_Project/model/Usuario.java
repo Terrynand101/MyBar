@@ -32,7 +32,7 @@ public class Usuario {
 	@Column(name="nome", length=255, nullable=false)
 	private String nome;
 	
-	@Column(name="email", length=45, nullable=false)
+	@Column(name="email", length=100, nullable=false)
 	private String email;
 	
 	@Column(name="ativo", nullable=false)
