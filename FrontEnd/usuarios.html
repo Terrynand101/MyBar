@@ -28,7 +28,7 @@
 
     <div class="cadastro_modal" id="cadastro_modal">
         <div class="conteudo_modal">
-            <h2>Cadastro</h2>
+            <h2 id="titulo_modal">Cadastro</h2>
             <span class="close" id="btn-fechar">&times;</span>
             <form id="form_usuario">
                 <input type="text" name="codigo" placeholder="codigo" >
@@ -40,8 +40,8 @@
                     <option value="ATENDENTE_BALCAO">Atendente Balcão</option>
                 </select>
                 <input type="email" name="email" placeholder="email">
-                <input type="password" name="senha" placeholder="senha">
-                <button class="cadastrar">Cadastrar</button>
+                <input type="password" name="senha" id="campo_senha" placeholder="senha">
+                <button class="cadastrar" id="btn_salvar">Cadastrar</button>
             </form>
         </div>
     </div>
@@ -54,6 +54,7 @@
                     <th>Código</th>
                     <th>Nome</th>
                     <th>Tipo</th>
+                    <th>Comandos</th>
                 </tr>
             </thead>
             <tbody id="tabela_usuarios"></tbody>
