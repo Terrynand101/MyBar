@@ -89,69 +89,55 @@ function validarDados(dados) {
 }
 
 // todo: put na api, esperar controller ficar pronto
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
     event.preventDefault();
+
     const dados = Object.fromEntries(new FormData(form));
-    
     const erros = validarDados(dados);
+
     if (erros.length > 0) {
         alert(erros.join("\n\n"));
         return;
     }
 
     console.log(dados)
-    fecharModal();
+    const corpo = {
+        cpf: dados.cpf.trim(),
+        nome: dados.nome.trim(),
+        celular: dados.celular.trim(),
+        sexo: dados.sexo,
+        numero: Number(dados.numero),
+        codigoGarcom: dados.codigoGarcom.trim(),
+        senhaGarcom: dados.senhaGarcom.trim()
+    };
+
+    let metodo = "POST";
+    let url = `${API_URL}/contas`;
+
+    try {
+        const resposta = await fetch(url, {
+            method: metodo,
+            headers: { "Content-Type": "application/json"},
+            body: JSON.stringify(corpo)
+        });
+        if (resposta.status === 409) {
+            alert("essa conta ja existe");
+            return
+        }
+        if (!resposta.ok) {
+            throw new Error(`Erro ${resposta.status} : ${await resposta.text()}`);
+        }
+        
+        fecharModal();
+        carregar()
+    } catch (erro) {
+        console.log(erro);
+        alert("Nao foi possivel registrar a conta")
+    }
 })
 
 // dados de teste
-let contas = [
-  { id: 1, numero: 120, status: "ABERTA", dataAbertura: "2026-12-05T21:32:00",
-    cliente: { cpf: "52601815906", nome: "Raimundo Moura", celular: "86 99999-9999", sexo: "MASCULINO" },
-    garconAbertura: { codigo: "1010", nome: "João Limão" } },
 
-  { id: 2, numero: 108, status: "ABERTA", dataAbertura: "2026-12-05T20:10:00",
-    cliente: { cpf: "08301661305", nome: "Kelson Aires", celular: "86 98888-8888", sexo: "MASCULINO" },
-    garconAbertura: { codigo: "1010", nome: "João Limão" } },
-
-  { id: 3, numero: 33, status: "FECHADA", dataAbertura: "2026-12-04T22:45:00",
-    cliente: { cpf: "18609139034", nome: "Maria Alice Sousa", celular: "86 98123-4567", sexo: "FEMININO" },
-    garconAbertura: { codigo: "1011", nome: "Ana Paula" } },
-
-  { id: 4, numero: 7, status: "ABERTA", dataAbertura: "2026-12-05T19:05:00",
-    cliente: { cpf: "99603082430", nome: "Ana Beatriz Carvalho", celular: "86 99456-7788", sexo: "FEMININO" },
-    garconAbertura: { codigo: "1011", nome: "Ana Paula" } },
-
-  { id: 5, numero: 1204, status: "ABERTA", dataAbertura: "2026-12-05T22:18:00",
-    cliente: { cpf: "62819482112", nome: "Zélia Nascimento Albuquerque Figueiredo de Sá", celular: "86 99211-3344", sexo: "FEMININO" },
-    garconAbertura: { codigo: "1012", nome: "Carlos Eduardo" } },
-
-  { id: 6, numero: 15, status: "FECHADA", dataAbertura: "2026-12-04T23:50:00",
-    cliente: { cpf: "99351819019", nome: "Álvaro Teixeira", celular: "86 98765-4321", sexo: "MASCULINO" },
-    garconAbertura: { codigo: "1012", nome: "Carlos Eduardo" } },
-
-  // mesmo cliente do id 1, mas conta antiga já fechada
-  { id: 7, numero: 42, status: "FECHADA", dataAbertura: "2026-11-28T21:00:00",
-    cliente: { cpf: "52601815906", nome: "Raimundo Moura", celular: "86 99999-9999", sexo: "MASCULINO" },
-    garconAbertura: { codigo: "1010", nome: "João Limão" } },
-
-  // aberta depois da meia-noite
-  { id: 8, numero: 250, status: "ABERTA", dataAbertura: "2026-12-05T00:40:00",
-    cliente: { cpf: "75749118606", nome: "Beatriz Lima", celular: "86 99701-2020", sexo: "FEMININO" },
-    garconAbertura: { codigo: "1012", nome: "Carlos Eduardo" } },
-
-  // dois clientes com o mesmo nome e CPFs diferentes
-  { id: 9, numero: 88, status: "ABERTA", dataAbertura: "2026-12-05T20:55:00",
-    cliente: { cpf: "54323194897", nome: "João Silva", celular: "86 98001-1111", sexo: "MASCULINO" },
-    garconAbertura: { codigo: "1011", nome: "Ana Paula" } },
-
-  { id: 10, numero: 91, status: "ABERTA", dataAbertura: "2026-12-05T21:02:00",
-    cliente: { cpf: "93786579741", nome: "João Silva", celular: "86 98002-2222", sexo: "MASCULINO" },
-    garconAbertura: { codigo: "1010", nome: "João Limão" } },
-
-  { id: 11, numero: 3, status: "FECHADA", dataAbertura: "2026-12-04T21:15:00",
-    cliente: { cpf: "25276018987", nome: "Lúcia Helena Ramos", celular: "86 99333-5566", sexo: "FEMININO" },
-    garconAbertura: { codigo: "1010", nome: "João Limão" } }
-];
 
 function formatarCpf(cpf) {
     const d = String(cpf).replace(/\D/g, "");
@@ -251,4 +237,17 @@ formPesquisa.addEventListener("submit", (event) => {
     pesquisar()
 });
 
-pesquisar();
+async function carregar() {
+    try {
+        const resposta = await fetch(`${API_URL}/contas`);
+
+        if (!resposta.ok) throw new Error(`Erro ${resposta.status}`);
+        contas = await resposta.json();
+        pesquisar();
+    } catch (erro) {
+        console.log(erro);
+        alert("Nao foi possivel carregar as contas")
+    }
+}
+
+carregar();
