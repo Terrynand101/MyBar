@@ -39,6 +39,10 @@
             <h2 id="titulo_modal">Nova Conta</h2>
             <span class="close" id="btn-fechar">&times;</span>
             <form id="form_conta">
+                <div class="campo_data_hora" id="campo_data_hora">
+                    <input type="text" name="data" placeholder="data" readonly>
+                    <input type="text" name="hora" placeholder="hora" readonly>
+                </div>
                 <input type="text" name="cpf" placeholder="cpf" required>
                 <input type="text" name="nome" placeholder="nome" required>
                 <input type="text" name="celular" placeholder="nº de celular">
@@ -47,9 +51,9 @@
                     <option value="FEMININO">Feminino</option>
                 </select>
                 <input type="number" name="numero" placeholder="nº da conta" required>
-                <input type="text" name="codigoGarcom" placeholder="código do garçom" required>
-                <input type="password" name="senhaGarcom" placeholder="senha do garçom" required>
-                <button type="submit" class="cadastrar" id="btn_salvar">Cadastrar</button>
+                <input type="text" name="codigoGarcom" class="campo_garcom" placeholder="código do garçom" required>
+                <input type="password" name="senhaGarcom" class="campo_garcom" placeholder="senha do garçom" required>
+                <button type="submit" class="cadastrar" id="btn_salvar">Salvar</button>
             </form>
         </div>
     </div>
@@ -64,6 +68,7 @@
                     <th>Celular</th>
                     <th>Numero</th>
                     <th>Abetra?</th>
+                    <th>Comandos</th>
                 </tr>
             </thead>
             <tbody id="tabela_contas"></tbody>

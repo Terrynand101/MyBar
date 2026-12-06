@@ -20,3 +20,11 @@ td button {
     margin-right: 4px; 
     cursor: pointer;
 }
+
+.campo_data_hora {
+    display: flex;
+    gap: 10px;
+}
+.campo_data_hora input {
+    flex: 1;
+}

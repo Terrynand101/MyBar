@@ -1,10 +1,54 @@
 // modal
+let modoAtual = "novo";
+let contaEditando = null;
+
+const tituloModal = document.getElementById("titulo_modal");
+const btnSalvar = document.getElementById("btn_salvar");
+const camposGarcom = document.querySelectorAll(".campo_garcom");
+
 const modal = document.getElementById("cadastro_modal");
 const btnAbrir = document.getElementById("btn-abrir");
 const btnFechar = document.getElementById("btn-fechar");
 const form = document.getElementById("form_conta");
 
-function abrirModal() {
+function mostrarDataHora(iso) {
+    const [data, hora] = iso.split("T");
+    const [ano, mes, dia] = data.split("-");
+    form.elements.data.value = `${dia}/${mes}/${ano}`;
+    form.elements.hora.value = hora.slice(0, 5);
+}
+
+function abrirModal(modo = "novo", conta = null) {
+    modoAtual = modo;
+    contaEditando = conta;
+    form.reset();
+
+    const titulos = {novo: "Nova Conta", alterar: "Alterar Conta", visualizar: "Visualizar Conta"};
+    tituloModal.textContent = titulos[modo];
+
+    const grupoDataHora = document.getElementById("campo_data_hora");
+
+    if (conta) {
+        mostrarDataHora(conta.dataAbertura);
+        form.elements.cpf.value = formatarCpf(conta.cliente.cpf);
+        form.elements.nome.value = conta.cliente.nome;
+        form.elements.celular.value = conta.cliente.celular;
+        form.elements.sexo.value = conta.cliente.sexo;
+        form.elements.numero.value = conta.numero;
+    }
+    grupoDataHora.style.display = modo === "novo" ? "none" : "flex";
+
+    const somenteLeitura = modo === "visualizar";
+    for (const el of form.elements) {
+        el.disabled = somenteLeitura;
+    }
+
+    form.elements.cpf.readOnly = modo !== "novo";
+    form.elements.data.readOnly = true;
+    form.elements.hora.readOnly = true;
+    camposGarcom.forEach(el => el.style.display = somenteLeitura ? "none" : "");
+    btnSalvar.style.display = somenteLeitura ? "none" : "";
+
     modal.style.display = "flex";
 }
 
@@ -13,7 +57,7 @@ function fecharModal() {
     form.reset()
 }
 
-btnAbrir.addEventListener("click", abrirModal);
+btnAbrir.addEventListener("click", () => abrirModal("novo"));
 btnFechar.addEventListener("click", fecharModal);
 
 modal.addEventListener("click", (event) => {
@@ -70,7 +114,7 @@ function validarDados(dados) {
     if (!dados.numero || dados.numero.trim() === "") {
         erros.push("Campo número da conta deve estar preenchido.");
     } else if (!/^\d{4}$/.test(dados.numero.trim())) {
-        erros.push("O número da conta deve ter de 1 a 4 dígitos.");
+        erros.push("O número da conta deve ter 4 dígitos.");
     }
 
     if (!dados.codigoGarcom || dados.codigoGarcom.trim() === "") {
@@ -88,7 +132,7 @@ function validarDados(dados) {
     return erros;
 }
 
-// todo: put na api, esperar controller ficar pronto
+// put e create
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -102,7 +146,7 @@ form.addEventListener("submit", async (event) => {
 
     console.log(dados)
     const corpo = {
-        cpf: dados.cpf.trim(),
+        cpf: somenteDigitos(dados.cpf),
         nome: dados.nome.trim(),
         celular: dados.celular.trim(),
         sexo: dados.sexo,
@@ -113,6 +157,11 @@ form.addEventListener("submit", async (event) => {
 
     let metodo = "POST";
     let url = `${API_URL}/contas`;
+
+    if (modoAtual === "alterar") {
+        metodo = "PUT";
+        url = `${API_URL}/contas/${contaEditando.id}`;
+    }
 
     try {
         const resposta = await fetch(url, {
@@ -125,7 +174,9 @@ form.addEventListener("submit", async (event) => {
             return
         }
         if (!resposta.ok) {
-            throw new Error(`Erro ${resposta.status} : ${await resposta.text()}`);
+            const erro = await resposta.json().catch(() => null);
+            alert(erro?.mensagem ?? `Erro ${resposta.status}`);  
+            return;
         }
         
         fecharModal();
@@ -136,14 +187,13 @@ form.addEventListener("submit", async (event) => {
     }
 })
 
-// dados de teste
-
-
+// fomrmata o cpf para retirando os pontos e tracos
 function formatarCpf(cpf) {
     const d = String(cpf).replace(/\D/g, "");
     if (d.length !== 11) return cpf;
     return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`
 }
+
 
 const tabela = document.getElementById("tabela_contas");
 
@@ -168,9 +218,69 @@ function desenharTabela(lista) {
             tr.appendChild(td);
         }
 
+        const tdComandos = document.createElement("td");
+        const comandos = [
+            { acao: "visualizar", texto: "Visualizar",   soAberta: false},
+            { acao: "alterar",    texto: "Alterar",      soAberta: false},
+            { acao: "excluir",    texto: "Excluir",      soAberta: false},
+            { acao: "lancar",     texto: "Lançar Item",  soAberta: true},
+            { acao: "fechar",     texto: "Fechar Conta", soAberta: true}
+        ];
+
+        for (const cmd of comandos) {
+            const b = document.createElement("button");
+            b.textContent = cmd.texto;
+            b.dataset.acao = cmd.acao;
+            b.dataset.id = i.id;
+            b.disabled = cmd.soAberta && !aberta;
+            tdComandos.appendChild(b);
+        }
+
+
+        tr.appendChild(tdComandos)
         tabela.appendChild(tr);
     }
 }
+
+// delete
+async function excluirConta(conta) {
+    if(!confirm(`Excluir a conta ${conta.numero} de ${conta.cliente.nome}?`)) {
+        return;
+    }
+
+    try {
+        const resposta = await fetch(`${API_URL}/contas/${contas.id}`, {method: "DELETE"});
+        if (!resposta.ok) {
+            const erro = await resposta.json().catch(() => null);
+            alert(erro?.mensagem ?? `Não foi possivel excluir (erro ${resposta.status})`);
+            return;
+        }
+
+        carregar();
+    } catch (erro) {
+        console.log(erro);
+        alert("Nao foi possivel excluir conta");
+    }
+}
+
+tabela.addEventListener("click", (event) => {
+    const botao = event.target.closest("button");
+    if (!botao || botao.disabled) return;
+
+    const conta = contas.find(c => c.id === Number(botao.dataset.id));
+    if (!conta) {
+        return;
+    }
+
+    // todo: lacar e fechar pages
+    switch (botao.dataset.acao) {
+        case "visualizar": abrirModal("visualizar", conta); break;
+        case "alterar": abrirModal("alterar", conta); break;
+        case "excluir": excluirConta(conta); break;
+        case "lancar":     location.href = `lancar-item.html?conta=${conta.id}`; break;
+        case "fechar":     location.href = `fechar-conta.html?conta=${conta.id}`; break;
+    }
+});
 
 // pesquisar e ordenar as contas
 const formPesquisa = document.getElementById("form_pesquisa");
@@ -195,7 +305,7 @@ function normalizar(texto) {
     return String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-
+// 
 function combina(campo, conta, texto) {
     const valor = CAMPOS[campo](conta);
 
