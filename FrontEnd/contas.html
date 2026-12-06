@@ -11,20 +11,24 @@
     <link rel="stylesheet" href="css/modals.css">
 </head>
 <body>
-    <form id="form_pesquisa" class="form_pesquisa">
-        <input type="text" id="busca_nome" placeholder="pesquisar por nome" maxlength="255">
-        <select id="busca_tipo">
-            <option value="">Todos os tipos</option>
-            <option value="CPF">CPF</option>
-            <option value="NOME">Nome</option>
-            <option value="CELULAR">celular</option>
-            <option value="numero">numero da conta</option>
+    <form id="form_pesquisa" class="barra_pesquisa">
+        <input type="text" id="busca_texto" placeholder="pesquisar" maxlength="255">
+
+        <select id="busca_campo">
+            <option value="">Todos os campos</option>
+            <option value="cpf">CPF</option>
+            <option value="nome">Nome</option>
+            <option value="celular">Celular</option>
+            <option value="numero">Número da conta</option>
         </select>
-        <select id="aberta">
+
+        <select id="busca_aberta">
+            <option value="">todas</option>
             <option value="SIM">sim</option>
             <option value="NAO">não</option>
         </select>
-        <button type="submit">pesquisar</button>
+
+        <button type="submit">Pesquisar</button>
     </form>
 
     <button id="btn-abrir">Nova Conta</button>

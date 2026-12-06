@@ -186,4 +186,69 @@ function desenharTabela(lista) {
     }
 }
 
-desenharTabela(contas);
+// pesquisar e ordenar as contas
+const formPesquisa = document.getElementById("form_pesquisa");
+const buscaTexto = document.getElementById("busca_texto");
+const buscaCampo = document.getElementById("busca_campo");
+const buscaAberta = document.getElementById("busca_aberta");
+
+const CAMPOS = {
+    cpf: c => c.cliente.cpf,
+    nome: c => c.cliente.nome,
+    celular: c => c.cliente.celular,
+    numero: c => String(c.numero)
+};
+
+// retira tudo que nao eh um digito de uma string
+function somenteDigitos(texto) {
+    return String(texto).replace(/\D/g, "");
+}
+
+// tira os acentos e colocar tudo em caixa baixa
+function normalizar(texto) {
+    return String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+
+function combina(campo, conta, texto) {
+    const valor = CAMPOS[campo](conta);
+
+    console.log(campo, "| texto:", texto, "| valor:", valor);
+    if (campo === "cpf" || campo === "celular") {
+        const digitos = somenteDigitos(texto);
+        return digitos !== "" && somenteDigitos(valor).includes(digitos);
+    }
+
+    if (campo === "numero") {
+        return String(valor) === texto;
+    }
+
+    return normalizar(valor).includes(normalizar(texto));
+}
+
+function pesquisar() {
+    const texto = buscaTexto.value.trim();
+    const campo = buscaCampo.value;
+    const aberta = buscaAberta.value;
+
+    const resultado = contas
+        .filter(c => {
+            if (texto === "") return true;
+            if (campo === "") {
+                return Object.keys(CAMPOS).some(k => combina(k, c, texto));
+            }
+
+            return combina(campo, c, texto);
+        })
+        .filter(c => aberta === "" || (aberta === "SIM") === (c.status === "ABERTA"))
+        .sort((a, b) => a.cliente.nome.localeCompare(b.cliente.nome, "pt-BR"));
+
+    desenharTabela(resultado)
+}
+
+formPesquisa.addEventListener("submit", (event) => {
+    event.preventDefault();
+    pesquisar()
+});
+
+pesquisar();
