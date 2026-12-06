@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import br.com.MyBar_API.MyBar_Project.dto.AberturaConta;
+import br.com.MyBar_API.MyBar_Project.dto.EdicaoConta;
 import br.com.MyBar_API.MyBar_Project.model.Cliente;
 import br.com.MyBar_API.MyBar_Project.model.Conta;
 import br.com.MyBar_API.MyBar_Project.model.StatusConta;
@@ -46,7 +47,6 @@ public class ContaService {
 
 	public Conta abrirConta(AberturaConta dados) {
 
-		
 		Usuario garcom = usuarioRepository.findByCodigo(dados.getCodigoGarcom()).orElse(null);
 
 		if (garcom == null || garcom.getTipo() != TipoUsuario.GARCOM || !garcom.getSenha().equals(dados.getSenhaGarcom())) {
@@ -80,6 +80,37 @@ public class ContaService {
 		return repository.save(novaConta);
 	}
 
+
+	public Conta editarConta(Integer id, EdicaoConta dados) {
+		Conta conta = this.buscaPorIdConta(id);
+
+		if (conta == null) {
+			return null;                                    
+		}
+
+		if (conta.getStatus() != StatusConta.ABERTA) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível alterar uma conta fechada");
+		}
+
+		if (itemContaRepository.existsByContaId(id)) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível alterar uma conta que já tem itens lançados");
+		}
+
+		boolean mudouNumero = !conta.getNumero().equals(dados.getNumero());
+		if (mudouNumero && repository.existsByNumeroAndStatus(dados.getNumero(), StatusConta.ABERTA)) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "Esse número já está em uso em uma conta aberta");
+		}
+
+		conta.setNumero(dados.getNumero());
+		Cliente cliente = conta.getCliente();              
+		cliente.setNome(dados.getNome());
+		cliente.setCelular(dados.getCelular());
+		cliente.setSexo(dados.getSexo());
+		clienteRepository.save(cliente);
+
+		return repository.save(conta);
+}
+
 	public boolean deletarPorId(Integer id) {
 		Conta conta = this.buscaPorIdConta(id);
 
@@ -100,7 +131,6 @@ public class ContaService {
 }
 
 	
-
 }
 
 

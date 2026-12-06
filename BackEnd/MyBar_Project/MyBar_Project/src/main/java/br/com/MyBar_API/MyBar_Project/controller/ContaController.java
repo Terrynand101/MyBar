@@ -2,7 +2,6 @@ package br.com.MyBar_API.MyBar_Project.controller;
 
 import java.util.List;
 
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -16,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.MyBar_API.MyBar_Project.service.ContaService;
 import br.com.MyBar_API.MyBar_Project.dto.AberturaConta;
+import br.com.MyBar_API.MyBar_Project.dto.EdicaoConta;
 import br.com.MyBar_API.MyBar_Project.model.Conta;
 
 
@@ -38,7 +38,7 @@ public class ContaController {
 
     @GetMapping("/{id}")
     public ResponseEntity <Conta> buscarPorId(@PathVariable Integer id){
-        Conta conta=contaService.buscarPorId(id);
+        Conta conta=contaService.buscaPorIdConta(id);
 
         if(conta==null){
             return ResponseEntity.status(404).build();
@@ -53,6 +53,19 @@ public class ContaController {
 		Conta criada = contaService.abrirConta(dados);
 		return ResponseEntity.status(201).body(criada);
 	}
+
+    @PutMapping("/{id}")
+	public ResponseEntity<Conta> editarConta(@PathVariable Integer id, @RequestBody EdicaoConta dados) {
+
+		Conta atualizada = contaService.editarConta(id, dados);
+
+		if (atualizada == null) {
+			return ResponseEntity.status(404).build();
+		}
+
+		return ResponseEntity.status(200).body(atualizada);
+	}
+
 
     @DeleteMapping("/{id}")
 	public ResponseEntity<?> excluirConta(@PathVariable Integer id) {
