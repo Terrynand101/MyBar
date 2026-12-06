@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro</title>
     <script src="js/menu.js" defer></script>
+    <script src="js/config.js"></script>
     <script src="js/contas.js" defer></script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/contas.css">
@@ -35,7 +36,7 @@
 
     <div class="cadastro_modal" id="cadastro_modal">
         <div class="conteudo_modal">
-            <h2>Nova Conta</h2>
+            <h2 id="titulo_modal">Nova Conta</h2>
             <span class="close" id="btn-fechar">&times;</span>
             <form id="form_conta">
                 <input type="text" name="cpf" placeholder="cpf" required>
@@ -48,14 +49,14 @@
                 <input type="number" name="numero" placeholder="nº da conta" required>
                 <input type="text" name="codigoGarcom" placeholder="código do garçom" required>
                 <input type="password" name="senhaGarcom" placeholder="senha do garçom" required>
-                <button type="submit" class="cadastrar">Cadastrar</button>
+                <button type="submit" class="cadastrar" id="btn_salvar">Cadastrar</button>
             </form>
         </div>
     </div>
 
     <div class="tabela_scroll">
         <table>
-            <h2>Usuarios</h2>
+            <h2>Contas</h2>
             <thead>
                 <tr>
                     <th>CPF</th>
