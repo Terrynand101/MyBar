@@ -32,7 +32,7 @@ public class ContaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Conta>> listaUsuarios(){
+    public ResponseEntity<List<Conta>> listaContas(){
 		return ResponseEntity.status(200).body(contaService.listarConta());
 	}
 
