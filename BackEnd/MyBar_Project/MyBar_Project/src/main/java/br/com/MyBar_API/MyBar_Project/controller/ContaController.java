@@ -35,6 +35,7 @@ public class ContaController {
     public ResponseEntity<List<Conta>> listaContas(){
 		return ResponseEntity.status(200).body(contaService.listarConta());
 	}
+	
 
     @GetMapping("/{id}")
     public ResponseEntity <Conta> buscarPorId(@PathVariable Integer id){

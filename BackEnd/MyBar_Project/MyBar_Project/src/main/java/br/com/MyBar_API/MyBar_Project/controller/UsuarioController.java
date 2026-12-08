@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.MyBar_API.MyBar_Project.dto.ADM;
 import br.com.MyBar_API.MyBar_Project.model.Usuario;
 import br.com.MyBar_API.MyBar_Project.service.UsuarioService;
 
@@ -33,6 +34,12 @@ public class UsuarioController {
 	@GetMapping
 	public ResponseEntity<List<Usuario>> listaUsuarios(){
 		return ResponseEntity.status(200).body(usuarioService.listarUsuario());
+	}
+
+	@GetMapping
+	public ResponseEntity<Usuario> verificarADM(@RequestBody ADM adm){
+		return ResponseEntity.status(200).body(usuarioService.verificarAdm(adm.getCodigoAdmin(), adm.getSenhaAdmin()));
+
 	}
 
 	@GetMapping("/{id}")

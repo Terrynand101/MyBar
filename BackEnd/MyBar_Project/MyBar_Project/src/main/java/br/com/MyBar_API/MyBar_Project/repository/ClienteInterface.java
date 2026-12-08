@@ -11,6 +11,4 @@ public interface ClienteInterface extends JpaRepository<Cliente, Integer>{
 
     public Optional<Cliente> findByCpf(String cpf);
 
-    
-
 }

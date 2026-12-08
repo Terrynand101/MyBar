@@ -1,6 +1,6 @@
 package br.com.MyBar_API.MyBar_Project.dto;
 
-public class RemocaoItem {
+public class ADM {
     private String codigoAdmin;
 	private String senhaAdmin;
 	

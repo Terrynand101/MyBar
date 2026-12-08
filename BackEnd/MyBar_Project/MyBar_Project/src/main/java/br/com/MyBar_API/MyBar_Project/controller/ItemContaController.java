@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.MyBar_API.MyBar_Project.dto.LancamentoItem;
-import br.com.MyBar_API.MyBar_Project.dto.RemocaoItem;
 import br.com.MyBar_API.MyBar_Project.model.ItemConta;
 import br.com.MyBar_API.MyBar_Project.service.ItemContaService;
 
@@ -45,16 +44,6 @@ public class ItemContaController {
     public ResponseEntity<List<ItemConta>> lancar(@RequestBody LancamentoItem dados) {
         return ResponseEntity.status(201).body(itemContaService.lancarItem(dados));
     }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> remover(@PathVariable Integer id, @RequestBody RemocaoItem dados) {
-        if (!itemContaService.removerItem(id, dados)) return ResponseEntity.status(404).build();
-
-        return ResponseEntity.status(204).build();
-    }
-
-
-
 
     
 }

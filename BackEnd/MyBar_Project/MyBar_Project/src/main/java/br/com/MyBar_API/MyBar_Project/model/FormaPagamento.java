@@ -4,7 +4,7 @@ public enum FormaPagamento {
 	PIX("pix"),
 	CREDITO("crédito"),
 	DEBITO("debito"),
-	ESPECIE("especie");
+	ESPECIE("espécie");
 	
 	private final String pagamento;
 	

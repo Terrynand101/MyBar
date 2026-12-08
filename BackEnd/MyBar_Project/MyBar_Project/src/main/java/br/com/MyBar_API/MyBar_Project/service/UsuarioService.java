@@ -3,8 +3,11 @@ package br.com.MyBar_API.MyBar_Project.service;
 import java.util.List;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
+import br.com.MyBar_API.MyBar_Project.model.TipoUsuario;
 import br.com.MyBar_API.MyBar_Project.model.Usuario;
 import br.com.MyBar_API.MyBar_Project.repository.UsuarioInterface;
 
@@ -22,6 +25,17 @@ public class UsuarioService {
 		return lista;
 		
 	}
+
+	public Usuario verificarAdm(String codigo, String senha) {
+        Usuario admin = repository.findByCodigo(codigo).orElse(null);
+
+        if (admin == null || !admin.isAtivo() || admin.getTipo() != TipoUsuario.ADMINISTRADOR || !admin.getSenha().equals(senha)) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Código ou senha do administrador inválidos");
+        }
+		
+        return admin;
+    }
+
 
 	public Usuario buscaPorIdUsuario(Integer id){
 		return repository.findById(id).orElse(null);
