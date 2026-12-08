@@ -20,9 +20,7 @@
         <datalist id="lista_cardapio"></datalist>
         <input type="text" id="item_descricao" placeholder="nome" readonly>
         <input type="text" id="item_valor" placeholder="valor unitario" readonly>
-        <input type="number" name="quantidade" placeholder="qunatidade" min="1" max="99" required>
-        <input type="text" name="codigoGarcom"  placeholder="codigo do garçom" maxlength="4" inputmode="numeric" required>
-        <input type="password" name="senhaGarcom" placeholder="senha" maxlength="4" inputmode="numeric" required>
+        <input type="number" name="quantidade" placeholder="quantidade" min="1" max="99" required>
         <button type="submit">Inserir</button>
     </form>
 
@@ -40,7 +38,9 @@
             <tbody id="tabela_itens"></tbody>
         </table>
     </div>
+
     <button type="button" id="btn_salvar">Salvar</button>
+    <button type="button" id="btn_voltar">Voltar</button>
 
     <div class="cadastro_modal" id="modal_exclusao">
         <div class="conteudo_modal">
@@ -50,6 +50,18 @@
                 <input type="text" name="usuario" placeholder="Usuário do administrador" required>
                 <input type="password" name="senha" placeholder="senha" required>
                 <button type="submit">Confirmar Exclusão</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="cadastro_modal" id="modal_garcom">
+        <div class="conteudo_modal">
+            <h2>Confirmação do Garçom</h2>
+            <span class="close" id="fechar_garcom">&times;</span>
+            <form id="form_garcom">
+                <input type="text" name="codigoGarcom" placeholder="Código do garçom" maxlength="4" inputmode="numeric" required>
+                <input type="password" name="senhaGarcom" placeholder="Senha" maxlength="4" inputmode="numeric" required>
+                <button type="submit">Confirmar e Salvar</button>
             </form>
         </div>
     </div>

@@ -6,28 +6,33 @@ const campoValor = document.getElementById("item_valor");
 const tabela = document.getElementById("tabela_itens");
 const modalEclusao = document.getElementById("modal_exclusao");
 const formExclusao = document.getElementById("form_exclusao");
+const modalGarcom = document.getElementById("modal_garcom");
+const formGarcom = document.getElementById("form_garcom");
 
 let cardapio = [];
-let itens = [];
+let itens = [];       
+let pendentes = [];    
+let proximoIdLocal = 1;
 let itemParaExcluir = null;
+let salvando = false;
 
 const dinheiro = v => Number(v).toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
 
 function formatarCpf(cpf) {
     const d = String(cpf).replace(/\D/g, "");
     if (d.length !== 11) return cpf;
-    return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`
+    return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
 }
 
 async function pedir(url, opcoes) {
-        const resposta = await fetch(url, opcoes);
+    const resposta = await fetch(url, opcoes);
 
-        if (!resposta.ok) {
-            const erro = await resposta.json().catch(() => null);
-            throw new Error(erro?.mensagem ?? erro?.message ?? `Erro ${resposta.status}`);
-        }
+    if (!resposta.ok) {
+        const erro = await resposta.json().catch(() => null);
+        throw new Error(erro?.mensagem ?? erro?.message ?? `Erro ${resposta.status}`);
+    }
 
-        return resposta.status === 204 ? null : await resposta.json().catch(() => null);
+    return resposta.status === 204 ? null : await resposta.json().catch(() => null);
 }
 
 const api = {
@@ -44,7 +49,7 @@ const api = {
 
 async function iniciar() {
     try {
-        const conta = await api.conta()
+        const conta = await api.conta();
         document.getElementById("conta_numero").textContent = conta.numero;
         document.getElementById("conta_cpf").textContent = formatarCpf(conta.cliente.cpf);
         document.getElementById("conta_nome").textContent = conta.cliente.nome;
@@ -69,27 +74,45 @@ async function iniciar() {
 
 async function recarregarItens() {
     itens = (await api.itens()).filter(i => i.ativo != false);
+    desenharTabela();
+}
+
+function criarBotaoExcluir(tipo, id) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "Excluir";
+    b.dataset.tipo = tipo; 
+    b.dataset.id = id;
+    return b;
+}
+
+function criarLinha(valores, botao, pendente) {
+    const tr = document.createElement("tr");
+    if (pendente) tr.style.fontStyle = "italic";
+
+    for (const v of valores) {
+        const td = document.createElement("td");
+        td.textContent = v;
+        tr.append(td);
+    }
+
+    const td = document.createElement("td");
+    td.appendChild(botao);
+    tr.appendChild(td);
+    return tr;
+}
+
+function desenharTabela() {
     tabela.innerHTML = "";
 
     for (const i of itens) {
-        const tr = document.createElement("tr");
         const valores = [i.itemCardapio.codigo, i.itemCardapio.descricao, i.quantidade, dinheiro(i.valorUnitario)];
+        tabela.appendChild(criarLinha(valores, criarBotaoExcluir("salvo", i.id), false));
+    }
 
-        for (const v of valores) {
-            const td = document.createElement("td");
-            td.textContent = v;
-            tr.append(td);
-        }
-
-        const td = document.createElement("td");
-        const b = document.createElement("button");
-
-        b.textContent = "Excluir";
-        b.dataset.id = i.id;
-
-        td.appendChild(b);
-        tr.appendChild(td);
-        tabela.appendChild(tr);
+    for (const p of pendentes) {
+        const valores = [p.codigoItem, p.descricao + " (não salvo)", p.quantidade, dinheiro(p.valorUnitario)];
+        tabela.appendChild(criarLinha(valores, criarBotaoExcluir("local", p.idLocal), true));
     }
 }
 
@@ -100,8 +123,8 @@ form.elements.codigoItem.addEventListener("input", () => {
     campoValor.value = item ? dinheiro(item.valor) : "";
 });
 
-
-form.addEventListener("submit", async (event) => {
+// INSERIR: guarda só localmente, sem garçom e sem ir pro banco
+form.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const d = Object.fromEntries(new FormData(form));
@@ -113,40 +136,37 @@ form.addEventListener("submit", async (event) => {
 
     if (!/^\d{1,2}$/.test(d.quantidade) || Number(d.quantidade) < 1) erros.push("A quantidade deve ir de 1 a 99.");
 
-    if (!/^\d{4}$/.test(d.codigoGarcom.trim())) erros.push("O código do garçom deve ter 4 dígitos.");
-
-    if (!/^\d{4}$/.test(d.senhaGarcom)) erros.push("A senha deve ter 4 dígitos.");
-
     if (erros.length > 0) { alert(erros.join("\n\n")); return; }
 
-    try {
-        await api.lancar({
-            contaId: contaId,
-            codigoGarcom: d.codigoGarcom.trim(),
-            senhaGarcom: d.senhaGarcom,
-            itens: [
-                {
-                    codigoItem: d.codigoItem.trim(),
-                    quantidade: Number(d.quantidade)
-                }
-            ]
-        });
+    const item = cardapio.find(i => String(i.codigo) === d.codigoItem.trim());
 
-        form.reset();
-        campoDescricao.value = "";
-        campoValor.value = "";
+    pendentes.push({
+        idLocal: proximoIdLocal++,
+        codigoItem: d.codigoItem.trim(),
+        descricao: item.descricao,
+        valorUnitario: item.valor,
+        quantidade: Number(d.quantidade)
+    });
 
-        await recarregarItens();
-    } catch (erro) {
-        alert(erro.message);
-    }
+    form.reset();
+    campoDescricao.value = "";
+    campoValor.value = "";
+    form.elements.codigoItem.focus();
+
+    desenharTabela();
 });
 
-// abrir confirmacao do adm para excluir
+// EXCLUIR
 tabela.addEventListener("click", (event) => {
     const botao = event.target.closest("button");
 
     if (!botao) return;
+
+    if (botao.dataset.tipo === "local") {
+        pendentes = pendentes.filter(p => p.idLocal !== Number(botao.dataset.id));
+        desenharTabela();
+        return;
+    }
 
     itemParaExcluir = Number(botao.dataset.id);
     modalEclusao.style.display = "flex";
@@ -176,8 +196,61 @@ formExclusao.addEventListener("submit", async (event) => {
     }
 });
 
-document.getElementById("btn_salvar").addEventListener("click", () => {
-    location.href = "contas.html";
-})
+// SALVAR: se houver pendentes, pede o garçom; se não, só volta
+function fecharGarcom() {
+    modalGarcom.style.display = "none";
+    formGarcom.reset();
+}
+document.getElementById("fechar_garcom").addEventListener("click", fecharGarcom);
 
-iniciar()
+document.getElementById("btn_salvar").addEventListener("click", () => {
+    if (pendentes.length === 0) {
+        location.href = "contas.html";
+        return;
+    }
+
+    modalGarcom.style.display = "flex";
+    formGarcom.elements.codigoGarcom.focus();
+});
+
+// confirmou o garçom: agora sim tudo sobe de uma vez
+formGarcom.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (salvando) return;
+
+    const d = Object.fromEntries(new FormData(formGarcom));
+    const erros = [];
+
+    if (!/^\d{4}$/.test(d.codigoGarcom.trim())) erros.push("O código do garçom deve ter 4 dígitos.");
+    if (!/^\d{4}$/.test(d.senhaGarcom)) erros.push("A senha deve ter 4 dígitos.");
+
+    if (erros.length > 0) { alert(erros.join("\n\n")); return; }
+
+    salvando = true;
+
+    try {
+        await api.lancar({
+            contaId: contaId,
+            codigoGarcom: d.codigoGarcom.trim(),
+            senhaGarcom: d.senhaGarcom,
+            itens: pendentes.map(p => ({ codigoItem: p.codigoItem, quantidade: p.quantidade }))
+        });
+
+        pendentes = [];
+        location.href = "contas.html";
+    } catch (erro) {
+        alert("Não foi possível salvar: " + erro.message);
+        formGarcom.elements.senhaGarcom.value = "";
+        salvando = false;
+    }
+});
+
+// VOLTAR
+document.getElementById("btn_voltar").addEventListener("click", () => {
+    if (pendentes.length > 0 && !confirm("Há itens não salvos. Sair mesmo assim? Eles serão perdidos.")) return;
+
+    pendentes = [];
+    location.href = "contas.html";
+});
+
+iniciar();
