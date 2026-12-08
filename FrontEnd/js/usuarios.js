@@ -151,7 +151,7 @@ const ROTULOS_TIPO = {
     ADMINISTRADOR: "Administrador",
     COZINHA: "Cozinha",
     GARCOM: "Garçom",
-    ATENDENTE_BALCAO: "Atendente"
+    ATENDENTE: "Atendente"
 };
 
 const tabela = document.getElementById("tabela_usuarios");
@@ -212,7 +212,7 @@ tabela.addEventListener("click", (event) => {
     }
 
     if (botao.dataset.acao === "visualizar") {
-        abrirModal("vizualizar", usuario); 
+        abrirModal("visualizar", usuario); 
     } else if (botao.dataset.acao === "alterar") {
         abrirModal("alterar", usuario);
     } else if (botao.dataset.acao === "excluir") {

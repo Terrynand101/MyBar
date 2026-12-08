@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lancar Item</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contas.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <script src="js/menu.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/lancar-item.js" defer></script>
+</head>
+<body>
+    <h2>Registro de Itens em conta</h2>
+    <p>Conta <strong id="conta_numero"></strong> - <span id="conta_cpf"></span> - <span id="conta_nome"></span></p>
+
+    <form id="form_item" class="barra_pesquisa">
+        <input type="text" name="codigoItem" list="lista_cardapio" maxlength="4" placeholder="Código do item" autocomplete="off">
+        <datalist id="lista_cardapio"></datalist>
+        <input type="text" id="item_descricao" placeholder="nome" readonly>
+        <input type="text" id="item_valor" placeholder="valor unitario" readonly>
+        <input type="number" name="quantidade" placeholder="qunatidade" min="1" max="99" required>
+        <input type="text" name="codigoGarcom"  placeholder="codigo do garçom" maxlength="4" inputmode="numeric" required>
+        <input type="password" name="senhaGarcom" placeholder="senha" maxlength="4" inputmode="numeric" required>
+        <button type="submit">Inserir</button>
+    </form>
+
+    <div class="tabela_scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Codigo</th>
+                    <th>descricao</th>
+                    <th>Quantidade</th>
+                    <th>Valor</th>
+                    <th>Comandos</th>
+                </tr>
+            </thead>
+            <tbody id="tabela_itens"></tbody>
+        </table>
+    </div>
+    <button type="button" id="btn_salvar">Salvar</button>
+
+    <div class="cadastro_modal" id="modal_exclusao">
+        <div class="conteudo_modal">
+            <h2>Confirmação de Exclusão de Item</h2>
+            <span class="close" id="fechar_exclusao">&times;</span>
+            <form id="form_exclusao">
+                <input type="text" name="usuario" placeholder="Usuário do administrador" required>
+                <input type="password" name="senha" placeholder="senha" required>
+                <button type="submit">Confirmar Exclusão</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
