@@ -7,8 +7,6 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
-import br.com.MyBar_API.MyBar_Project.dto.EdicaoItem;
 import br.com.MyBar_API.MyBar_Project.dto.ItemPedido;
 import br.com.MyBar_API.MyBar_Project.dto.LancamentoItem;
 import br.com.MyBar_API.MyBar_Project.dto.RemocaoItem;
@@ -62,8 +60,17 @@ public class ItemContaService {
 
         for (ItemPedido pedido : itemLancado.getItens()) {
 
+            boolean jaExiste=false;
+
             ItemCardapio itemCardapio = itemCardapioRepository.findByCodigo(pedido.getCodigoItem()).filter(ItemCardapio::isAtivo).orElse(null);
-                    
+
+            for(ItemConta itemSalvo : salvos){
+                if(itemSalvo.getItemCardapio().getCodigo()==pedido.getCodigoItem()) jaExiste=true;
+
+            }
+
+            if(jaExiste) continue;
+
             ItemConta itemConta = new ItemConta();
             itemConta.setConta(conta);
             itemConta.setItemCardapio(itemCardapio);
