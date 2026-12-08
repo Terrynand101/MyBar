@@ -60,16 +60,7 @@ public class ItemContaService {
 
         for (ItemPedido pedido : itemLancado.getItens()) {
 
-            boolean jaExiste=false;
-
             ItemCardapio itemCardapio = itemCardapioRepository.findByCodigo(pedido.getCodigoItem()).filter(ItemCardapio::isAtivo).orElse(null);
-
-            for(ItemConta itemSalvo : salvos){
-                if(itemSalvo.getItemCardapio().getCodigo()==pedido.getCodigoItem()) jaExiste=true;
-
-            }
-
-            if(jaExiste) continue;
 
             ItemConta itemConta = new ItemConta();
             itemConta.setConta(conta);
