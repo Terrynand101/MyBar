@@ -100,7 +100,8 @@ function criarLinha(valores, botao, pendente) {
     }
 
     const td = document.createElement("td");
-    td.appendChild(botao);
+
+    if (botao) td.appendChild(botao);
     tr.appendChild(td);
     return tr;
 }
@@ -110,7 +111,7 @@ function desenharTabela() {
 
     for (const i of itens) {
         const valores = [i.itemCardapio.codigo, i.itemCardapio.descricao, i.quantidade, dinheiro(i.valorUnitario)];
-        tabela.appendChild(criarLinha(valores, criarBotaoExcluir("salvo", i.id), false));
+        tabela.appendChild(criarLinha(valores, null, false));
     }
 
     for (const p of pendentes) {
@@ -198,9 +199,6 @@ formExclusao.addEventListener("submit", async (event) => {
         if (itemParaExcluir.tipo === "local") {
             pendentes = pendentes.filter(p => p.idLocal !== itemParaExcluir.id);
             desenharTabela();
-        } else {
-            await api.remover(itemParaExcluir.id);
-            await recarregarItens();
         }
 
         fecharExclusao();
