@@ -7,30 +7,17 @@ import br.com.MyBar_API.MyBar_Project.model.Pagamento;
 
 public class FecharConta {
 
-    private Integer contaId;
-    private BigDecimal valorTotal;
-    private BigDecimal valorPago;
-    private String codigoGarcom;
-    private String senhaGarcom;
-    private List<Pagamento> formasDePagamento;
-    
+	private Integer contaId;
+	private String codigoGarcom;
+	private String senhaGarcom;
+	private BigDecimal valorTotal;
+	private List<PagamentoInformado> formasDePagamento;
+	
 	public Integer getContaId() {
 		return contaId;
 	}
 	public void setContaId(Integer contaId) {
 		this.contaId = contaId;
-	}
-	public BigDecimal getValorTotal() {
-		return valorTotal;
-	}
-	public void setValorTotal(BigDecimal valorTotal) {
-		this.valorTotal = valorTotal;
-	}
-	public BigDecimal getValorPago() {
-		return valorPago;
-	}
-	public void setValorPago(BigDecimal valorPago) {
-		this.valorPago = valorPago;
 	}
 	public String getCodigoGarcom() {
 		return codigoGarcom;
@@ -44,12 +31,22 @@ public class FecharConta {
 	public void setSenhaGarcom(String senhaGarcom) {
 		this.senhaGarcom = senhaGarcom;
 	}
-	public List<Pagamento> getFormasDePagamento() {
+	public List<PagamentoInformado> getFormasDePagamento() {
 		return formasDePagamento;
 	}
-	public void setFormasDePagamento(List<Pagamento> formasDePagamento) {
+	public void setFormasDePagamento(List<PagamentoInformado> formasDePagamento) {
 		this.formasDePagamento = formasDePagamento;
 	}
+	public BigDecimal getValorTotal() {
+		return valorTotal;
+	}
+	public void setValorTotal(BigDecimal valorTotal) {
+		this.valorTotal = valorTotal;
+	}
+
+	
+
+    
     
     
     
