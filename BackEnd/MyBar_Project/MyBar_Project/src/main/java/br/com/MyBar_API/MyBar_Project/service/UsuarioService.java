@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import br.com.MyBar_API.MyBar_Project.model.ModoOperacao;
 import br.com.MyBar_API.MyBar_Project.model.TipoUsuario;
 import br.com.MyBar_API.MyBar_Project.model.Usuario;
 import br.com.MyBar_API.MyBar_Project.repository.UsuarioInterface;
@@ -15,9 +16,11 @@ import br.com.MyBar_API.MyBar_Project.repository.UsuarioInterface;
 public class UsuarioService {
 	
 	private UsuarioInterface repository;
+	private ConfiguracaoService configuracaoService;
 	
-	public UsuarioService(UsuarioInterface repository) {
+	public UsuarioService(UsuarioInterface repository, ConfiguracaoService configuracaoService) {
 		this.repository=repository;
+		this.configuracaoService=configuracaoService;
 		
 	}
 	public List<Usuario> listarUsuario(){
@@ -46,10 +49,11 @@ public class UsuarioService {
 	}
 	
 	public Usuario criarUsuario(Usuario usuario) {
+		configuracaoService.exigirModo(ModoOperacao.GESTAO);
 		Usuario existente = this.buscarPorCodigo(usuario.getCodigo());
 
 		if (existente != null) {
-			return null;
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um usuário com esse código");
 		}
 
 		usuario.setId(null);       
@@ -60,6 +64,7 @@ public class UsuarioService {
 	}
 
 	public Usuario editarUsuario(Integer id, Usuario dados) {
+		configuracaoService.exigirModo(ModoOperacao.GESTAO);
 		Usuario existente = this.buscaPorIdUsuario(id);
 
 		if (existente == null) {
@@ -78,6 +83,7 @@ public class UsuarioService {
 }
 
 	public boolean deletarPorId(Integer id) {
+		configuracaoService.exigirModo(ModoOperacao.GESTAO);
 		Usuario usuario = this.buscaPorIdUsuario(id);
 
 		if (usuario == null) {

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import br.com.MyBar_API.MyBar_Project.dto.AdicionarItemNoCardapio;
 import br.com.MyBar_API.MyBar_Project.model.ItemCardapio;
+import br.com.MyBar_API.MyBar_Project.model.ModoOperacao;
 import br.com.MyBar_API.MyBar_Project.model.TipoItem;
 import br.com.MyBar_API.MyBar_Project.repository.ItemCardapioInterface;
 import br.com.MyBar_API.MyBar_Project.repository.ItemContaInterface;
@@ -19,11 +20,13 @@ public class ItemCardapioService {
     private ItemCardapioInterface itemCardapioRepository;
     private TipoItemInterface tipoItemRepository;
     private ItemContaInterface itemContaRepository;
+    private ConfiguracaoService configuracaoService;
 
-    public ItemCardapioService(ItemCardapioInterface itemCardapioRepository, TipoItemInterface tipoItemRepository, ItemContaInterface itemContaRepository) {
+    public ItemCardapioService(ItemCardapioInterface itemCardapioRepository, TipoItemInterface tipoItemRepository, ItemContaInterface itemContaRepository, ConfiguracaoService configuracaoService) {
 		this.itemCardapioRepository=itemCardapioRepository;
         this.tipoItemRepository=tipoItemRepository;
         this.itemContaRepository=itemContaRepository;
+        this.configuracaoService=configuracaoService;
 		
 	}
 
@@ -37,6 +40,7 @@ public class ItemCardapioService {
 	}
 
     public ItemCardapio adicionarItem(AdicionarItemNoCardapio novoItem){
+        configuracaoService.exigirModo(ModoOperacao.GESTAO);
         ItemCardapio itemProcurado=itemCardapioRepository.findByCodigo(novoItem.getCodigo()).orElse(null);
 
         if(itemProcurado!=null) return null;
@@ -54,6 +58,7 @@ public class ItemCardapioService {
     }
 
     public ItemCardapio editarItem(Integer id, AdicionarItemNoCardapio dados) {
+        configuracaoService.exigirModo(ModoOperacao.GESTAO);
         ItemCardapio existente = this.buscarPorIdItemCardapio(id);
 
         if (existente == null) return null;                    // 404
@@ -68,6 +73,7 @@ public class ItemCardapioService {
 }
 
 public boolean excluirItem(Integer id) {
+    configuracaoService.exigirModo(ModoOperacao.GESTAO);
     ItemCardapio item = this.buscarPorIdItemCardapio(id);
 
     if (item == null) return false;

@@ -20,12 +20,12 @@ import br.com.MyBar_API.MyBar_Project.service.BalcaoService;
 @RequestMapping("/balcao")
 public class BalcaoController {
 
-	private final BalcaoService balcaoService;
+	private BalcaoService balcaoService;
 
 	public BalcaoController(BalcaoService balcaoService) {
 		this.balcaoService = balcaoService;
 	}
-
+	
 	// GET /balcao/pedidos?numeroConta=120
 	@GetMapping("/pedidos")
 	public ResponseEntity<List<ItemConta>> listar() {

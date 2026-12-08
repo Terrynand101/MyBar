@@ -11,6 +11,7 @@ import br.com.MyBar_API.MyBar_Project.dto.AberturaConta;
 import br.com.MyBar_API.MyBar_Project.dto.EdicaoConta;
 import br.com.MyBar_API.MyBar_Project.model.Cliente;
 import br.com.MyBar_API.MyBar_Project.model.Conta;
+import br.com.MyBar_API.MyBar_Project.model.ModoOperacao;
 import br.com.MyBar_API.MyBar_Project.model.StatusConta;
 import br.com.MyBar_API.MyBar_Project.model.TipoUsuario;
 import br.com.MyBar_API.MyBar_Project.model.Usuario;
@@ -26,12 +27,14 @@ public class ContaService {
 	private  ClienteInterface clienteRepository;
 	private  UsuarioInterface usuarioRepository;
 	private  ItemContaInterface itemContaRepository;
+	private ConfiguracaoService configuracaoService;
 
-	public ContaService(ContaInterface repository, ClienteInterface clienteRepository,UsuarioInterface usuarioRepository, ItemContaInterface itemContaRepository) {
+	public ContaService(ContaInterface repository, ClienteInterface clienteRepository,UsuarioInterface usuarioRepository, ItemContaInterface itemContaRepository, ConfiguracaoService configuracaoService) {
 		this.repository = repository;
 		this.clienteRepository = clienteRepository;
 		this.usuarioRepository = usuarioRepository;
 		this.itemContaRepository = itemContaRepository;
+		this.configuracaoService=configuracaoService;
 	}
 
 	
@@ -46,6 +49,7 @@ public class ContaService {
 	}
 
 	public Conta abrirConta(AberturaConta dados) {
+		configuracaoService.exigirModo(ModoOperacao.ATENDIMENTO);
 
 		Usuario garcom = usuarioRepository.findByCodigo(dados.getCodigoGarcom()).orElse(null);
 
@@ -82,6 +86,7 @@ public class ContaService {
 
 
 	public Conta editarConta(Integer id, EdicaoConta dados) {
+		configuracaoService.exigirModo(ModoOperacao.ATENDIMENTO);
 		Conta conta = this.buscaPorIdConta(id);
 
 		if (conta == null) {
@@ -112,6 +117,7 @@ public class ContaService {
 }
 
 	public boolean deletarPorId(Integer id) {
+		configuracaoService.exigirModo(ModoOperacao.ATENDIMENTO);
 		Conta conta = this.buscaPorIdConta(id);
 
 		if (conta == null) {
