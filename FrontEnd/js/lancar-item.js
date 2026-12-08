@@ -43,8 +43,11 @@ const api = {
     lancar:   corpo => pedir(`${API_URL}/item-conta`, {
                     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }),
 
-    remover:  (itemId, corpo) => pedir(`${API_URL}/item-conta/${itemId}`, {
-                    method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
+    verificarAdmin: corpo => pedir(`${API_URL}/usuarios/verificar-admin`, {
+                    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }),
+
+    remover:  itemId => pedir(`${API_URL}/item-conta/${itemId}`, {
+                    method: "DELETE" })
 };
 
 async function iniciar() {
@@ -162,13 +165,11 @@ tabela.addEventListener("click", (event) => {
 
     if (!botao) return;
 
-    if (botao.dataset.tipo === "local") {
-        pendentes = pendentes.filter(p => p.idLocal !== Number(botao.dataset.id));
-        desenharTabela();
-        return;
-    }
+    itemParaExcluir = {
+        tipo: botao.dataset.tipo,
+        id: Number(botao.dataset.id)
+    };
 
-    itemParaExcluir = Number(botao.dataset.id);
     modalEclusao.style.display = "flex";
 });
 
@@ -184,13 +185,25 @@ formExclusao.addEventListener("submit", async (event) => {
     const d = Object.fromEntries(new FormData(formExclusao));
 
     try {
-        await api.remover(itemParaExcluir, {
+        await api.verificarAdmin({
             codigoAdmin: d.usuario.trim(),
             senhaAdmin: d.senha
         });
+    } catch (erro) {
+        alert(erro.message);
+        return;
+    }
+
+    try {
+        if (itemParaExcluir.tipo === "local") {
+            pendentes = pendentes.filter(p => p.idLocal !== itemParaExcluir.id);
+            desenharTabela();
+        } else {
+            await api.remover(itemParaExcluir.id);
+            await recarregarItens();
+        }
 
         fecharExclusao();
-        await recarregarItens();
     } catch (erro) {
         alert(erro.message);
     }
