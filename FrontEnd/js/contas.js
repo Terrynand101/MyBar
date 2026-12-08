@@ -249,7 +249,7 @@ async function excluirConta(conta) {
     }
 
     try {
-        const resposta = await fetch(`${API_URL}/contas/${contas.id}`, {method: "DELETE"});
+        const resposta = await fetch(`${API_URL}/contas/${conta.id}`, {method: "DELETE"});
         if (!resposta.ok) {
             const erro = await resposta.json().catch(() => null);
             alert(erro?.mensagem ?? `Não foi possivel excluir (erro ${resposta.status})`);
