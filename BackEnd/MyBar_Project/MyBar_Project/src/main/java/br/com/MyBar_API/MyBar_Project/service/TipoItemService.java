@@ -11,8 +11,8 @@ import br.com.MyBar_API.MyBar_Project.repository.TipoItemInterface;
 @Service
 public class TipoItemService {
 
-	private final TipoItemInterface repository;
-	private final ItemCardapioInterface itemRepository;
+	private  TipoItemInterface repository;
+	private  ItemCardapioInterface itemRepository;
 
 	public TipoItemService(TipoItemInterface repository, ItemCardapioInterface itemRepository) {
 		this.repository = repository;

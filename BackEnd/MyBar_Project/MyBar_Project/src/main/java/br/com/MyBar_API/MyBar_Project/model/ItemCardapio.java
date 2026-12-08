@@ -78,6 +78,14 @@ public class ItemCardapio {
 		this.valor = valor;
 	}
 
+	public boolean isAtivo() {
+		return ativo;
+	}
+
+	public void setAtivo(boolean ativo) {
+		this.ativo = ativo;
+	}
+
 	
 	
 

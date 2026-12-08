@@ -1,0 +1,94 @@
+package br.com.MyBar_API.MyBar_Project.service;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+
+import br.com.MyBar_API.MyBar_Project.dto.AdicionarItemNoCardapio;
+import br.com.MyBar_API.MyBar_Project.model.ItemCardapio;
+import br.com.MyBar_API.MyBar_Project.model.TipoItem;
+import br.com.MyBar_API.MyBar_Project.repository.ItemCardapioInterface;
+import br.com.MyBar_API.MyBar_Project.repository.ItemContaInterface;
+import br.com.MyBar_API.MyBar_Project.repository.TipoItemInterface;
+
+@Service 
+public class ItemCardapioService {
+
+    private ItemCardapioInterface itemCardapioRepository;
+    private TipoItemInterface tipoItemRepository;
+    private ItemContaInterface itemContaRepository;
+
+    public ItemCardapioService(ItemCardapioInterface itemCardapioRepository, TipoItemInterface tipoItemRepository, ItemContaInterface itemContaRepository) {
+		this.itemCardapioRepository=itemCardapioRepository;
+        this.tipoItemRepository=tipoItemRepository;
+        this.itemContaRepository=itemContaRepository;
+		
+	}
+
+    public List<ItemCardapio> listarItens(){
+        List<ItemCardapio> cardapio = itemCardapioRepository.findAll();
+        return cardapio;
+    }
+
+    public ItemCardapio buscarPorIdItemCardapio(Integer id) {
+		return itemCardapioRepository.findById(id).orElse(null);
+	}
+
+    public ItemCardapio adicionarItem(AdicionarItemNoCardapio novoItem){
+        ItemCardapio itemProcurado=itemCardapioRepository.findByCodigo(novoItem.getCodigo()).orElse(null);
+
+        if(itemProcurado!=null) return null;
+
+        ItemCardapio item=new ItemCardapio();
+        TipoItem tipoItem=tipoItemRepository.findById(novoItem.getTipoId()).filter(TipoItem::isAtivo).orElse(null);
+        item.setId(null);
+        item.setCodigo(novoItem.getCodigo());
+        item.setDescricao(novoItem.getDescricao());
+        item.setValor(novoItem.getValor_unitario());
+        item.setTipoItem(tipoItem);
+
+        return itemCardapioRepository.save(item);
+        
+    }
+
+    public ItemCardapio editarItem(Integer id, AdicionarItemNoCardapio dados) {
+    ItemCardapio existente = this.buscarPorIdItemCardapio(id);
+
+    if (existente == null) return null;                    // 404
+
+    if (dados.getValor_unitario().compareTo(BigDecimal.ZERO) <= 0) {
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                "O valor do item deve ser maior que zero");
+    }
+;
+    TipoItem tipo = tipoItemRepository.findById(dados.getTipoId()).filter(TipoItem::isAtivo).orElse(null);
+           
+    existente.setDescricao(dados.getDescricao());
+    existente.setValor(dados.getValor_unitario());
+    existente.setTipoItem(tipo);                           // o código não muda na edição
+    return itemCardapioRepository.save(existente);
+}
+
+public boolean excluirItem(Integer id) {
+    ItemCardapio item = this.buscarPorIdItemCardapio(id);
+
+    if (item == null) return false;
+
+    if (itemContaRepository.existsByItemCardapio(item)) {
+        item.setAtivo(false);                              // já foi lançado em conta: só desativa
+        itemCardapioRepository.save(item);
+    } else {
+        itemCardapioRepository.delete(item);               // nunca usado: exclui de vez
+    }
+    return true;
+}
+
+    
+
+
+    
+}

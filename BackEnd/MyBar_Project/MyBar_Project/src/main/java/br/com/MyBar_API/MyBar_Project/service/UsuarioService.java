@@ -11,7 +11,7 @@ import br.com.MyBar_API.MyBar_Project.repository.UsuarioInterface;
 @Service
 public class UsuarioService {
 	
-private UsuarioInterface repository;
+	private UsuarioInterface repository;
 	
 	public UsuarioService(UsuarioInterface repository) {
 		this.repository=repository;
