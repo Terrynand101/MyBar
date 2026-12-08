@@ -62,6 +62,14 @@ public class ItemConta {
     @Column(name = "data_entrega_bar")
     private LocalDateTime dataEntregaBar;
 
+	@ManyToOne
+	@JoinColumn(name = "garcom_entrega_id")
+	private Usuario garcomEntrega;
+
+	@ManyToOne
+	@JoinColumn(name = "atendente_entrega_id")
+	private Usuario atendenteEntrega;
+
 	@Enumerated(EnumType.STRING)
 	@Column(name = "status", length = 20, nullable = false)
 	private StatusPedido status = StatusPedido.SOLICITADO;
@@ -176,6 +184,22 @@ public class ItemConta {
 
 	public void setDataEntregaBar(LocalDateTime dataEntregaBar) {
 		this.dataEntregaBar = dataEntregaBar;
+	}
+
+	public Usuario getGarcomEntrega() {
+		return garcomEntrega;
+	}
+
+	public void setGarcomEntrega(Usuario garcomEntrega) {
+		this.garcomEntrega = garcomEntrega;
+	}
+
+	public Usuario getAtendenteEntrega() {
+		return atendenteEntrega;
+	}
+
+	public void setAtendenteEntrega(Usuario atendenteEntrega) {
+		this.atendenteEntrega = atendenteEntrega;
 	}
     
     

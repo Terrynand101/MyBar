@@ -3,7 +3,6 @@ package br.com.MyBar_API.MyBar_Project.dto;
 import java.math.BigDecimal;
 import java.util.List;
 
-import br.com.MyBar_API.MyBar_Project.model.Pagamento;
 
 public class FecharConta {
 
