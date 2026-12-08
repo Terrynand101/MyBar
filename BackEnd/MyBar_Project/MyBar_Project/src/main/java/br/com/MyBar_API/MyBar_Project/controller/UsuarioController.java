@@ -24,7 +24,6 @@ import br.com.MyBar_API.MyBar_Project.service.UsuarioService;
 @RequestMapping("/usuarios")
 public class UsuarioController {
 	
-	
 	private UsuarioService usuarioService;
 	
 	public UsuarioController(UsuarioService usuarioService) {
@@ -34,12 +33,6 @@ public class UsuarioController {
 	@GetMapping
 	public ResponseEntity<List<Usuario>> listaUsuarios(){
 		return ResponseEntity.status(200).body(usuarioService.listarUsuario());
-	}
-
-	@GetMapping
-	public ResponseEntity<Usuario> verificarADM(@RequestBody ADM adm){
-		return ResponseEntity.status(200).body(usuarioService.verificarAdm(adm.getCodigoAdmin(), adm.getSenhaAdmin()));
-
 	}
 
 	@GetMapping("/{id}")
