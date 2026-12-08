@@ -24,7 +24,8 @@ public class CozinhaController {
 
     @GetMapping
     public ResponseEntity<List<ItemConta>> itensSolicitados(){
-        
+        return ResponseEntity.status(200).body(cozinhaService.listarPedidos());
+
     }
     
 }
