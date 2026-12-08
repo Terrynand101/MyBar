@@ -38,11 +38,9 @@ public class ItemContaController {
 
     }
 
-    @PostMapping 
-    public ResponseEntity <ItemConta> adcionarItemNaConta(@RequestBody LancamentoItem itemLancado){
-
-
-        
+    @PostMapping
+    public ResponseEntity<List<ItemConta>> lancar(@RequestBody LancamentoItem dados) {
+        return ResponseEntity.status(201).body(itemContaService.lancarItem(dados));
     }
 
 

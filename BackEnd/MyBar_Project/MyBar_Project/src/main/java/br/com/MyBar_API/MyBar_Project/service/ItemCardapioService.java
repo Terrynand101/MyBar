@@ -1,11 +1,9 @@
 package br.com.MyBar_API.MyBar_Project.service;
 
-import java.math.BigDecimal;
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+
 
 
 import br.com.MyBar_API.MyBar_Project.dto.AdicionarItemNoCardapio;
@@ -56,21 +54,17 @@ public class ItemCardapioService {
     }
 
     public ItemCardapio editarItem(Integer id, AdicionarItemNoCardapio dados) {
-    ItemCardapio existente = this.buscarPorIdItemCardapio(id);
+        ItemCardapio existente = this.buscarPorIdItemCardapio(id);
 
-    if (existente == null) return null;                    // 404
+        if (existente == null) return null;                    // 404
 
-    if (dados.getValor_unitario().compareTo(BigDecimal.ZERO) <= 0) {
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                "O valor do item deve ser maior que zero");
-    }
-;
-    TipoItem tipo = tipoItemRepository.findById(dados.getTipoId()).filter(TipoItem::isAtivo).orElse(null);
-           
-    existente.setDescricao(dados.getDescricao());
-    existente.setValor(dados.getValor_unitario());
-    existente.setTipoItem(tipo);                           // o código não muda na edição
-    return itemCardapioRepository.save(existente);
+        TipoItem tipo = tipoItemRepository.findById(dados.getTipoId()).filter(TipoItem::isAtivo).orElse(null);
+            
+        existente.setDescricao(dados.getDescricao());
+        existente.setValor(dados.getValor_unitario());
+        existente.setTipoItem(tipo);    
+                              
+        return itemCardapioRepository.save(existente);
 }
 
 public boolean excluirItem(Integer id) {
