@@ -200,8 +200,8 @@ document.getElementById("form_exclusao").addEventListener("submit", async (event
 
     try {
         await api.verificarAdmin({
-            codigo: d.usuario.trim(),
-            senha: d.senha
+            codigoAdmin: d.usuario.trim(),
+            senhaAdmin: d.senha
         });
 
         if (indexParaExcluir !== null) {
