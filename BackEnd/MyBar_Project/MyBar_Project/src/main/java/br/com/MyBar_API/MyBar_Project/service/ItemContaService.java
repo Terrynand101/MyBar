@@ -8,8 +8,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import br.com.MyBar_API.MyBar_Project.dto.EdicaoItem;
 import br.com.MyBar_API.MyBar_Project.dto.ItemPedido;
 import br.com.MyBar_API.MyBar_Project.dto.LancamentoItem;
+import br.com.MyBar_API.MyBar_Project.dto.RemocaoItem;
 import br.com.MyBar_API.MyBar_Project.model.Conta;
 import br.com.MyBar_API.MyBar_Project.model.ItemCardapio;
 import br.com.MyBar_API.MyBar_Project.model.ItemConta;
@@ -77,6 +79,36 @@ public class ItemContaService {
 
         
 
+    }
+
+    private Usuario verificarAdmin(String codigo, String senha) {
+        Usuario admin = usuarioRepository.findByCodigo(codigo).orElse(null);
+
+        if (admin == null || !admin.isAtivo() || admin.getTipo() != TipoUsuario.ADMINISTRADOR || !admin.getSenha().equals(senha)) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Código ou senha do administrador inválidos");
+        }
+        return admin;
+    }
+
+
+    public boolean removerItem(Integer id, RemocaoItem dados) {
+        ItemConta item = itemContaRepository.findById(id).orElse(null);
+
+        if (item == null) return false;                          
+
+        Usuario admin = verificarAdmin(dados.getCodigoAdmin(), dados.getSenhaAdmin());
+
+        if (!item.isAtivo()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "O item já foi removido");
+        }
+        if (item.getConta().getStatus() != StatusConta.ABERTA) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível remover itens de uma conta fechada");
+        }
+
+        item.setAtivo(false);                                   
+        item.setQuemRemoveu(admin);
+        itemContaRepository.save(item);
+        return true;
     }
 
     
