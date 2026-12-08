@@ -72,6 +72,8 @@ public class ItemContaService {
             salvos.add(itemContaRepository.save(itemConta));
         }
 
+        conta.setItens(salvos);
+
         return salvos;
 
         

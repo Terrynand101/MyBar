@@ -13,19 +13,17 @@ import br.com.MyBar_API.MyBar_Project.model.StatusConta;
 import br.com.MyBar_API.MyBar_Project.model.TipoUsuario;
 import br.com.MyBar_API.MyBar_Project.model.Usuario;
 import br.com.MyBar_API.MyBar_Project.repository.ContaInterface;
-import br.com.MyBar_API.MyBar_Project.repository.PagamentoInterface;
 import br.com.MyBar_API.MyBar_Project.repository.UsuarioInterface;
 
 @Service
 public class PagamentoService {
 
-    private PagamentoInterface pagamentoRepository;
     private UsuarioInterface usuarioRepository;
     private ContaInterface contaRepository;
 
 
-    public PagamentoService(PagamentoInterface pagamentoRepository, UsuarioInterface usuarioRepository, ContaInterface contaRepository){
-        this.pagamentoRepository=pagamentoRepository;
+    public PagamentoService( UsuarioInterface usuarioRepository, ContaInterface contaRepository){
+    
         this.usuarioRepository=usuarioRepository;
         this.contaRepository=contaRepository;
     }

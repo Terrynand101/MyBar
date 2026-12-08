@@ -35,6 +35,12 @@ public class UsuarioController {
 		return ResponseEntity.status(200).body(usuarioService.listarUsuario());
 	}
 
+	@GetMapping("/verificar-admin")
+	public ResponseEntity<Usuario> verificarADM(@RequestBody ADM adm){
+		return ResponseEntity.status(200).body(usuarioService.verificarAdm(adm.getCodigoAdmin(), adm.getSenhaAdmin()));
+
+	}
+
 	@GetMapping("/{id}")
 	public ResponseEntity <Usuario> buscarPorId(@PathVariable Integer id){
 		Usuario usuario=usuarioService.buscaPorIdUsuario(id);
