@@ -6,6 +6,7 @@ const tabelaPagamentos = document.getElementById("tabela_pagamentos");
 const modalEclusao = document.getElementById("modal_exclusao");
 
 let pagamentoParaExcluir = null;
+let indexParaExcluir = null;
 let valorTotalDaConta = 0;
 let totalPago = 0;
 
@@ -37,6 +38,12 @@ async function pedir(URL, opcoes) {
 const api = {
     conta: () => pedir(`${API_URL}/contas/${contaId}`),
     itens: () => pedir(`${API_URL}/item-conta/conta/${contaId}`),
+
+    verificarAdmin: corpo => pedir(`${API_URL}/usuarios/verificar-admin`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(corpo)
+    }),
 
     concluirFechamento: corpo => pedir(`${API_URL}/pagamentos`, {
         method: "POST",
@@ -118,7 +125,7 @@ function adicionarLinhaPagamento(forma, valor, origem) {
     tr.appendChild(tdForma);
 
     const tdValor = document.createElement("td");
-    tdValor.textContent = valor;
+    tdValor.textContent = dinheiro(valor);
     tr.appendChild(tdValor);
 
     const tdAcao = document.createElement("td");
@@ -164,13 +171,48 @@ tabelaPagamentos.addEventListener("click", (event) => {
     if (!botao) return;
 
     if (botao.dataset.indexLocal !== undefined) {
-        pagamentosPendentes.splice(Number(botao.dataset.indexLocal), 1);
-        renderizarPagamentos();
+        indexParaExcluir = Number(botao.dataset.indexLocal);
+        pagamentoParaExcluir = null;
+    } else {
+        pagamentoParaExcluir = Number(botao.dataset.id);
+        indexParaExcluir = null;
+    }
+
+    modalEclusao.style.display = "flex";
+});
+
+function fecharModalExclusao() {
+    modalEclusao.style.display = "none";
+    indexParaExcluir = null;
+    pagamentoParaExcluir = null;
+}
+
+document.getElementById("fechar_exclusao").addEventListener("click", fecharModalExclusao);
+
+document.getElementById("form_exclusao").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const d = Object.fromEntries(new FormData(event.target));
+
+    if (!/^\d{4}$/.test(d.usuario.trim()) || !/^\d{4}$/.test(d.senha)) {
+        alert("Informe código e senha válidos (4 dígitos).");
         return;
     }
 
-    pagamentoParaExcluir = Number(botao.dataset.id);
-    modalEclusao.style.display = "flex";
+    try {
+        await api.verificarAdmin({
+            codigo: d.usuario.trim(),
+            senha: d.senha
+        });
+
+        if (indexParaExcluir !== null) {
+            pagamentosPendentes.splice(indexParaExcluir, 1);
+            renderizarPagamentos();
+        }
+
+        fecharModalExclusao();
+    } catch (erro) {
+        alert(`Administrador invalido: ${erro.message}`);
+    }
 });
 
 document.getElementById("btn_concluir").addEventListener("click", async () => {
@@ -181,6 +223,7 @@ document.getElementById("btn_concluir").addEventListener("click", async () => {
 
     const codigoGarcom = document.getElementById("codigo_garcom").value.trim();
     const senhaGarcom = document.getElementById("senha_garcom").value;
+    const erros = []
 
     if (!/^\d{4}$/.test(codigoGarcom)) erros.push("O código do garçom deve ter 4 dígitos.");
     if (!/^\d{4}$/.test(senhaGarcom)) erros.push("A senha deve ter 4 dígitos.");
@@ -193,12 +236,15 @@ document.getElementById("btn_concluir").addEventListener("click", async () => {
     try {
         await api.concluirFechamento({
             contaId: contaId,
-            pagamentos: pagamentosPendentes,
+            valorTotal: valorTotalDaConta,
+            valorPago: totalPago,
+            codigoGarcom: codigoGarcom,
             senhaGarcom: senhaGarcom,
-            pagamentos: pagamentosPendentes
+            formasDePagamento: pagamentosPendentes
         });
 
-        alert("Conta fechada com sucesso!")
+        alert("Conta fechada com sucesso!");
+        location.href = "contas.html";
     } catch (erro) {
         alert(erro.message);
     }
