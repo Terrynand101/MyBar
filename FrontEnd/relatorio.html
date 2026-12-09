@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Contas</title>
+    <script src="js/config.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/relatorio.js" defer></script>
+    <link rel="stylesheet" href="css/usuarios.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .relatorio {
+            width: min(600px, 95vw);
+            padding: 10px;
+        }
+        .relatorio section {
+            margin-top: 1.2em;
+        }
+        .relatorio td:last-child {
+            text-align: right;
+        }
+        #form_periodo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: end;
+            margin-bottom: 1em;
+        }
+        /* na impressão só o relatório aparece */
+        @media print {
+            .menu, #form_periodo { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="relatorio">
+        <h2>Relatório de Contas</h2>
+
+        <form id="form_periodo">
+            <label>De
+                <input type="date" name="inicio" required>
+            </label>
+            <label>Até
+                <input type="date" name="fim" required>
+            </label>
+            <button type="submit">Gerar</button>
+            <button type="button" id="btn_imprimir" disabled>Imprimir</button>
+        </form>
+
+        <div id="resultado" style="display: none;">
+            <p><strong>Período:</strong> <span id="periodo"></span></p>
+
+            <section>
+                <table>
+                    <tbody>
+                        <tr><td>Total de contas</td><td id="total_contas"></td></tr>
+                        <tr><td>Ticket médio</td><td id="ticket_medio"></td></tr>
+                        <tr><td><strong>Faturamento total</strong></td><td><strong id="faturamento"></strong></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h3>Detalhamento</h3>
+                <table>
+                    <tbody id="tabela_detalhamento"></tbody>
+                </table>
+            </section>
+
+            <section>
+                <h3>Forma de pagamento</h3>
+                <table>
+                    <tbody id="tabela_pagamentos"></tbody>
+                </table>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
