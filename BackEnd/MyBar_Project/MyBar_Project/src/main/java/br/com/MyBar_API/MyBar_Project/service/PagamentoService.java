@@ -16,22 +16,19 @@ import br.com.MyBar_API.MyBar_Project.model.StatusConta;
 import br.com.MyBar_API.MyBar_Project.model.TipoUsuario;
 import br.com.MyBar_API.MyBar_Project.model.Usuario;
 import br.com.MyBar_API.MyBar_Project.repository.ContaInterface;
-import br.com.MyBar_API.MyBar_Project.repository.ItemContaInterface;
 import br.com.MyBar_API.MyBar_Project.repository.PagamentoInterface;
 import br.com.MyBar_API.MyBar_Project.repository.UsuarioInterface;
 
 @Service
 public class PagamentoService {
 
-	private final UsuarioInterface usuarioRepository;
-	private final ContaInterface contaRepository;
-	private final ItemContaInterface itemContaRepository;
-	private final PagamentoInterface pagamentoRepository;
+	private UsuarioInterface usuarioRepository;
+	private ContaInterface contaRepository;
+	private PagamentoInterface pagamentoRepository;
 
-	public PagamentoService(UsuarioInterface usuarioRepository, ContaInterface contaRepository, ItemContaInterface itemContaRepository, PagamentoInterface pagamentoRepository) {
+	public PagamentoService(UsuarioInterface usuarioRepository, ContaInterface contaRepository, PagamentoInterface pagamentoRepository) {
 		this.usuarioRepository = usuarioRepository;
 		this.contaRepository = contaRepository;
-		this.itemContaRepository = itemContaRepository;
 		this.pagamentoRepository = pagamentoRepository;
 	}
 
@@ -53,7 +50,7 @@ public class PagamentoService {
 		if (conta.getStatus() != StatusConta.ABERTA) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "A conta já está fechada");
 		}
-        
+
 		List<PagamentoInformado> informados = fechar.getFormasDePagamento();
 
 		if (informados == null || informados.isEmpty()) {

@@ -4,24 +4,30 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import br.com.MyBar_API.MyBar_Project.dto.EntregaBalcao;
 import br.com.MyBar_API.MyBar_Project.model.ItemConta;
+import br.com.MyBar_API.MyBar_Project.model.ModoOperacao;
 import br.com.MyBar_API.MyBar_Project.model.StatusPedido;
 import br.com.MyBar_API.MyBar_Project.model.TipoUsuario;
 import br.com.MyBar_API.MyBar_Project.model.Usuario;
 import br.com.MyBar_API.MyBar_Project.repository.ItemContaInterface;
 import br.com.MyBar_API.MyBar_Project.repository.UsuarioInterface;
 
+
+@Service
 public class BalcaoService {
 
     private final ItemContaInterface itemContaRepository;
 	private final UsuarioInterface usuarioRepository;
+    private ConfiguracaoService configuracaoService;
 
-	public BalcaoService(ItemContaInterface itemContaRepository, UsuarioInterface usuarioRepository) {
+	public BalcaoService(ItemContaInterface itemContaRepository, UsuarioInterface usuarioRepository, ConfiguracaoService configuracaoService) {
 		this.itemContaRepository = itemContaRepository;
 		this.usuarioRepository = usuarioRepository;
+        this.configuracaoService=configuracaoService;
 	}
 
     public List<ItemConta> listarPedidos(){
@@ -30,6 +36,7 @@ public class BalcaoService {
 
     // botão "Receber": só item que NÃO passa pela cozinha
     public ItemConta receber(Integer id) {
+        configuracaoService.exigirModo(ModoOperacao.ATENDIMENTO);
         ItemConta item = buscarPedido(id);
 
         if (item == null) return null;                                  // 404
@@ -49,6 +56,7 @@ public class BalcaoService {
 
     // botão "Registrar Entrega": entrega ao garçom (qualquer tipo de item)
     public ItemConta entregar(Integer id, EntregaBalcao dados) {
+        configuracaoService.exigirModo(ModoOperacao.ATENDIMENTO);
         ItemConta item = buscarPedido(id);
 
         if (item == null) return null;                                  // 404

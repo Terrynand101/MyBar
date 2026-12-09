@@ -12,6 +12,7 @@ import br.com.MyBar_API.MyBar_Project.dto.LancamentoItem;
 import br.com.MyBar_API.MyBar_Project.model.Conta;
 import br.com.MyBar_API.MyBar_Project.model.ItemCardapio;
 import br.com.MyBar_API.MyBar_Project.model.ItemConta;
+import br.com.MyBar_API.MyBar_Project.model.ModoOperacao;
 import br.com.MyBar_API.MyBar_Project.model.StatusConta;
 import br.com.MyBar_API.MyBar_Project.model.TipoUsuario;
 import br.com.MyBar_API.MyBar_Project.model.Usuario;
@@ -27,12 +28,14 @@ public class ItemContaService {
     private ContaInterface contaRepository;
     private UsuarioInterface usuarioRepository;
     private ItemCardapioInterface itemCardapioRepository;
+    private ConfiguracaoService configuracaoService;
 
-    public ItemContaService(ItemContaInterface itemContaRepository, ContaInterface contaRepository, UsuarioInterface usuarioRepository, ItemCardapioInterface itemCardapioRepository){
+    public ItemContaService(ItemContaInterface itemContaRepository, ContaInterface contaRepository, UsuarioInterface usuarioRepository, ItemCardapioInterface itemCardapioRepository, ConfiguracaoService configuracaoService){
         this.itemContaRepository=itemContaRepository;
         this.contaRepository=contaRepository;
         this.usuarioRepository=usuarioRepository;
         this.itemCardapioRepository=itemCardapioRepository;
+        this.configuracaoService=configuracaoService;
     }
 
     public List<ItemConta> listarItensNaConta(Integer contaId){
@@ -41,6 +44,7 @@ public class ItemContaService {
     }
 
     public List<ItemConta> lancarItem(LancamentoItem itemLancado){
+        configuracaoService.exigirModo(ModoOperacao.ATENDIMENTO);
 
         Usuario garcom = usuarioRepository.findByCodigo(itemLancado.getCodigoGarcom()).orElse(null);
 
@@ -58,6 +62,7 @@ public class ItemContaService {
         List<ItemConta> salvos = new ArrayList<>();
 
         for (ItemPedido pedido : itemLancado.getItens()) {
+            
 
             ItemCardapio itemCardapio = itemCardapioRepository.findByCodigo(pedido.getCodigoItem()).filter(ItemCardapio::isAtivo).orElse(null);
 

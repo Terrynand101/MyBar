@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import br.com.MyBar_API.MyBar_Project.model.ItemConta;
+import br.com.MyBar_API.MyBar_Project.model.ModoOperacao;
 import br.com.MyBar_API.MyBar_Project.model.StatusPedido;
 import br.com.MyBar_API.MyBar_Project.repository.ItemContaInterface;
 
@@ -15,9 +16,11 @@ import br.com.MyBar_API.MyBar_Project.repository.ItemContaInterface;
 public class CozinhaService {
 
     private ItemContaInterface itemContaRepository;
+    private ConfiguracaoService configuracaoService;
 
-    public CozinhaService(ItemContaInterface itemContaRepository){
+    public CozinhaService(ItemContaInterface itemContaRepository, ConfiguracaoService configuracaoService){
         this.itemContaRepository=itemContaRepository;
+        this.configuracaoService=configuracaoService;
     }
 
     public List<ItemConta> listarPedidos(){
@@ -26,6 +29,7 @@ public class CozinhaService {
 
     // Botão "Receber": SOLICITADO -> RECEBIDO
 	public ItemConta receber(Integer id) {
+        configuracaoService.exigirModo(ModoOperacao.ATENDIMENTO);
 		ItemConta item = buscarPedidoDaCozinha(id);
 
 		if (item == null) return null;                           // 404
@@ -41,6 +45,7 @@ public class CozinhaService {
 
 	// Botão "Entregar": RECEBIDO -> ENTREGUE
 	public ItemConta entregar(Integer id) {
+        configuracaoService.exigirModo(ModoOperacao.ATENDIMENTO);
 		ItemConta item = buscarPedidoDaCozinha(id);
 
 		if (item == null) return null;                           // 404
