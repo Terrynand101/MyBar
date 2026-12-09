@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuração</title>
+    <script src="js/config.js" defer></script>
+    <script src="js/configuracao.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h2>Configuração do Sistema</h2>
+    <p id="modo_atual">Carregando...</p>
+
+    <section>
+        <h3>Valor de Ingresso</h3>
+        <form id="form_ingresso">
+            <label>Ingresso masculino (R$)
+                <input type="number" name="masculino" step="0.01" min="0">
+            </label>
+            <label>Ingresso feminino (R$)
+                <input type="number" name="feminino" step="0.01" min="0">
+            </label>
+            <button type="submit">Salvar</button>
+        </form>
+    </section>
+
+    <section>
+        <h3>Liberação de Atendimentos</h3>
+        <form id="form_liberar">
+            <label>Data
+                <input type="date" name="data">
+            </label>
+            <label>Hora
+                <input type="time" name="hora">
+            </label>
+            <button type="submit" id="btn_liberar">Liberar Atendimentos</button>
+        </form>
+    </section>
+
+    <section>
+        <h3>Fechamento de Atendimentos</h3>
+        <form id="form_fechar">
+            <label>Data
+                <input type="date" name="data">
+            </label>
+            <label>Hora
+                <input type="time" name="hora">
+            </label>
+            <button type="submit" id="btn_fechar">Fechar Atendimentos</button>
+        </form>
+    </section>
+
+    <div class="cadastro_modal" id="modal_admin">
+        <div class="conteudo_modal">
+            <h2>Confirmação do Administrador</h2>
+            <span class="close" id="fechar_admin">&times;</span>
+            <form id="form_admin">
+                <input type="text" name="usuario" placeholder="Código do administrador" maxlength="4" inputmode="numeric" required>
+                <input type="password" name="senha" placeholder="Senha" maxlength="4" inputmode="numeric" required>
+                <button type="submit">Confirmar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

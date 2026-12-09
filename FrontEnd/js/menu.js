@@ -4,7 +4,8 @@ const LINKS = [
     {href: "cardapio.html", texto: "Cardapio"},
     {href: "tipos-item.html", texto: "Tipos de Item"},
     {href: "cozinha.html", texto: "Cozinha"},
-    {href: "usuarios.html", texto: "Usuarios"}
+    {href: "usuarios.html", texto: "Usuarios"},
+    {href: "configuracao.html", texto: "Configuração"},
 ];
 
 function montarMenu() {
