@@ -274,6 +274,15 @@ td button:hover {
 .home_topo h1 { color: #fff; margin-bottom: 6px; }
 .home_topo p { color: #eef7fe; max-width: 620px; }
 
+.home_topo .home_rotulo {
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #d6ebfb;
+}
+
 .secao_titulo {
     margin: 8px 0 -4px;
 }
