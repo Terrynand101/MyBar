@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balcão</title>
+    <script src="js/config.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/balcao.js" defer></script>
+    <link rel="stylesheet" href="css/usuarios.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <form id="form_pesquisa" class="form_pesquisa">
+        <input type="text" id="busca_conta" placeholder="número da conta" maxlength="4" inputmode="numeric">
+        <input type="text" id="busca_cliente" placeholder="nome do cliente" maxlength="255">
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    <div class="tabela_scroll">
+        <h2>Pedidos</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Conta</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                    <th>Qtd</th>
+                    <th>Data e Hora</th>
+                    <th>Status</th>
+                    <th>Comandos</th>
+                </tr>
+            </thead>
+            <tbody id="tabela_pedidos"></tbody>
+        </table>
+    </div>
+
+    <div class="cadastro_modal" id="modal_entrega">
+        <div class="conteudo_modal">
+            <h2>Registrar Entrega</h2>
+            <span class="close" id="fechar_entrega">&times;</span>
+            <p id="item_entrega"></p>
+            <form id="form_entrega">
+                <input type="text" name="codigoGarcom" placeholder="código do garçom" maxlength="4" inputmode="numeric">
+                <input type="text" id="nome_garcom" placeholder="nome do garçom" readonly>
+                <input type="text" name="codigoAtendente" placeholder="código do atendente" maxlength="4" inputmode="numeric">
+                <input type="password" name="senhaAtendente" placeholder="senha do atendente" maxlength="4" inputmode="numeric">
+                <button type="submit">Registrar Entrega</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
