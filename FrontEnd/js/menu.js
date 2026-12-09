@@ -9,7 +9,8 @@ const PAGINAS = {
     "cardapio.html":     {texto: "Cardapio",      menu: true,  tipos: ["ADMINISTRADOR"]},
     "tipos-item.html":   {texto: "Tipos de Item", menu: true,  tipos: ["ADMINISTRADOR"]},
     "usuarios.html":     {texto: "Usuarios",      menu: true,  tipos: ["ADMINISTRADOR"]},
-    "configuracao.html": {texto: "Configuracao",  menu: true,  tipos: ["ADMINISTRADOR"]}
+    "configuracao.html": {texto: "Configuracao",  menu: true,  tipos: ["ADMINISTRADOR"]},
+    "relatorio.html":    {texto: "Relatorio",     menu: true,  tipos: ["ADMINISTRADOR"]}
 };
 
 const ROTULOS_TIPO = {
