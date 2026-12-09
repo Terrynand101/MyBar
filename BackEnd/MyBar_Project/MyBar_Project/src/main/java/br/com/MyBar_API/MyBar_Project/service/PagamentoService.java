@@ -64,8 +64,7 @@ public class PagamentoService {
         }
 
         if (totalPago.compareTo(fechar.getValorTotal()) != 0) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "A soma dos pagamentos não confere com o total da conta");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A soma dos pagamentos não confere com o total da conta");
         }
 
 		List<Pagamento> salvos = new ArrayList<>();
