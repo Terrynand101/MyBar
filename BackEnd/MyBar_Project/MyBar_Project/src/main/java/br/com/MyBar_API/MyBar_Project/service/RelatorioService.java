@@ -13,9 +13,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import br.com.MyBar_API.MyBar_Project.dto.RelatorioContas;
+import br.com.MyBar_API.MyBar_Project.model.Configuracao;
 import br.com.MyBar_API.MyBar_Project.model.Conta;
 import br.com.MyBar_API.MyBar_Project.model.ItemConta;
 import br.com.MyBar_API.MyBar_Project.model.Pagamento;
+import br.com.MyBar_API.MyBar_Project.model.Sexo;
 import br.com.MyBar_API.MyBar_Project.model.StatusConta;
 import br.com.MyBar_API.MyBar_Project.model.TipoItem;
 import br.com.MyBar_API.MyBar_Project.repository.ContaInterface;
@@ -25,15 +27,17 @@ import br.com.MyBar_API.MyBar_Project.repository.PagamentoInterface;
 @Service
 public class RelatorioService {
 
-	private final ContaInterface contaRepository;
-	private final ItemContaInterface itemContaRepository;
-	private final PagamentoInterface pagamentoRepository;
+	private ContaInterface contaRepository;
+	private ItemContaInterface itemContaRepository;
+	private PagamentoInterface pagamentoRepository;
+	private ConfiguracaoService configuracaoService;
 
 	public RelatorioService(ContaInterface contaRepository, ItemContaInterface itemContaRepository,
-			PagamentoInterface pagamentoRepository) {
+			PagamentoInterface pagamentoRepository, ConfiguracaoService configuracaoService) {
 		this.contaRepository = contaRepository;
 		this.itemContaRepository = itemContaRepository;
 		this.pagamentoRepository = pagamentoRepository;
+		this.configuracaoService=configuracaoService;
 	}
 
 	public RelatorioContas gerar(LocalDate inicio, LocalDate fim) {
@@ -89,11 +93,28 @@ public class RelatorioService {
 			if (atual == null) atual = BigDecimal.ZERO;
 			porForma.put(forma, atual.add(pagamento.getValor()));
 
+
 			faturamento = faturamento.add(pagamento.getValor());
 		}
 
-		// 4. ingresso = o que foi pago menos itens e gorjeta
-		BigDecimal ingressos = faturamento.subtract(somaItens).subtract(gorjetas);
+		Configuracao config = configuracaoService.buscar();
+
+		BigDecimal ingressos = BigDecimal.ZERO;
+
+		//4. calcula o valor do ingresso
+		for (Conta conta : contaRepository.findAll()) {
+			if (!noPeriodo(conta, de, ate)) {
+				continue;
+			}
+
+			if (conta.getCliente().getSexo() == Sexo.MASCULINO) {
+				ingressos = ingressos.add(config.getValorIngressoMasculino());
+			} else {
+				ingressos = ingressos.add(config.getValorIngressoFeminino());
+			}
+		}
+
+		faturamento=faturamento.add(ingressos);
 
 		// 5. montar a resposta
 		RelatorioContas relatorio = new RelatorioContas();
