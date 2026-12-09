@@ -20,14 +20,19 @@ public class LoginService {
 	public Usuario validarUsuario(Login login) {
 		Usuario usuario=usuarioRepository.findByCodigo(login.getCodigo()).orElse(null);
 
-
-		if(!usuario.getSenha().equals(login.getSenha()) || !usuario.getEmail().equals(login.getEmail()) || usuario==null) {
-			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Código ou senha do garçom inválidos");
+		// o teste de null precisa vir PRIMEIRO; senão um código inexistente dá NullPointerException (erro 500)
+		if (usuario == null
+				|| login.getSenha() == null || !usuario.getSenha().equals(login.getSenha())
+				|| login.getEmail() == null || usuario.getEmail() == null
+				|| !usuario.getEmail().trim().equalsIgnoreCase(login.getEmail().trim())) {
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Código, e-mail ou senha inválidos");
 		}
 
-		
+		if (!usuario.isAtivo()) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Usuário inativo");
+		}
+
 		return usuario;
-		
 	}
 
 }

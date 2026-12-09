@@ -15,7 +15,6 @@ body{
 }
 
 .menu {
-    min-width: 100vh;
     align-self: stretch;
     display: flex;
     flex-wrap: wrap;
