@@ -12,29 +12,31 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <form id="form_pesquisa" class="form_pesquisa">
-        <input type="text" id="busca_conta" placeholder="número da conta" maxlength="4" inputmode="numeric">
-        <input type="text" id="busca_cliente" placeholder="nome do cliente" maxlength="255">
-        <button type="submit">Pesquisar</button>
-    </form>
+    <main class="pagina">
+        <form id="form_pesquisa" class="form_pesquisa">
+            <input type="text" id="busca_conta" placeholder="número da conta" maxlength="4" inputmode="numeric">
+            <input type="text" id="busca_cliente" placeholder="nome do cliente" maxlength="255">
+            <button type="submit">Pesquisar</button>
+        </form>
 
-    <div class="tabela_scroll">
-        <h2>Pedidos</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Conta</th>
-                    <th>Tipo</th>
-                    <th>Descrição</th>
-                    <th>Qtd</th>
-                    <th>Data e Hora</th>
-                    <th>Status</th>
-                    <th>Comandos</th>
-                </tr>
-            </thead>
-            <tbody id="tabela_pedidos"></tbody>
-        </table>
-    </div>
+        <div class="tabela_scroll">
+            <h2>Pedidos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Conta</th>
+                        <th>Tipo</th>
+                        <th>Descrição</th>
+                        <th>Qtd</th>
+                        <th>Data e Hora</th>
+                        <th>Status</th>
+                        <th>Comandos</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela_pedidos"></tbody>
+            </table>
+        </div>
+    </main>
 
     <div class="cadastro_modal" id="modal_entrega">
         <div class="conteudo_modal">

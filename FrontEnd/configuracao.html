@@ -11,47 +11,49 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h2>Configuração do Sistema</h2>
-    <p id="modo_atual">Carregando...</p>
+    <main class="pagina pagina_estreita">
+        <h2>Configuração do Sistema</h2>
+        <p id="modo_atual" class="status_modo">Carregando...</p>
 
-    <section>
-        <h3>Valor de Ingresso</h3>
-        <form id="form_ingresso">
-            <label>Ingresso masculino (R$)
-                <input type="number" name="masculino" step="0.01" min="0">
-            </label>
-            <label>Ingresso feminino (R$)
-                <input type="number" name="feminino" step="0.01" min="0">
-            </label>
-            <button type="submit">Salvar</button>
-        </form>
-    </section>
+        <section class="cartao config_secao">
+            <h3>Valor de Ingresso</h3>
+            <form id="form_ingresso">
+                <label>Ingresso masculino (R$)
+                    <input type="number" name="masculino" step="0.01" min="0">
+                </label>
+                <label>Ingresso feminino (R$)
+                    <input type="number" name="feminino" step="0.01" min="0">
+                </label>
+                <button type="submit">Salvar</button>
+            </form>
+        </section>
 
-    <section>
-        <h3>Liberação de Atendimentos</h3>
-        <form id="form_liberar">
-            <label>Data
-                <input type="date" name="data">
-            </label>
-            <label>Hora
-                <input type="time" name="hora">
-            </label>
-            <button type="submit" id="btn_liberar">Liberar Atendimentos</button>
-        </form>
-    </section>
+        <section class="cartao config_secao">
+            <h3>Liberação de Atendimentos</h3>
+            <form id="form_liberar">
+                <label>Data
+                    <input type="date" name="data">
+                </label>
+                <label>Hora
+                    <input type="time" name="hora">
+                </label>
+                <button type="submit" id="btn_liberar">Liberar Atendimentos</button>
+            </form>
+        </section>
 
-    <section>
-        <h3>Fechamento de Atendimentos</h3>
-        <form id="form_fechar">
-            <label>Data
-                <input type="date" name="data">
-            </label>
-            <label>Hora
-                <input type="time" name="hora">
-            </label>
-            <button type="submit" id="btn_fechar">Fechar Atendimentos</button>
-        </form>
-    </section>
+        <section class="cartao config_secao">
+            <h3>Fechamento de Atendimentos</h3>
+            <form id="form_fechar">
+                <label>Data
+                    <input type="date" name="data">
+                </label>
+                <label>Hora
+                    <input type="time" name="hora">
+                </label>
+                <button type="submit" id="btn_fechar">Fechar Atendimentos</button>
+            </form>
+        </section>
+    </main>
 
     <div class="cadastro_modal" id="modal_admin">
         <div class="conteudo_modal">

@@ -4,11 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style.css">
-    <script src="script.js"></script>
     <script src="js/menu.js" defer></script>
     <title>MyBar</title>
 </head>
 <body>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta molestias qui obcaecati neque odio consectetur pariatur dolores eaque, vero, soluta quasi! Dolor consectetur cupiditate aut consequatur quod autem minus similique!</p>
+    <main class="pagina">
+        <section class="home_topo">
+            <h1 id="boas_vindas">Bem-vindo ao MyBar!</h1>
+            <p>Sistema de gestão do bar: abertura de contas, lançamento de itens, pedidos da cozinha e do balcão, fechamento e relatórios. Use o menu acima para acessar as telas do seu perfil.</p>
+        </section>
+
+        <h2 class="secao_titulo">Fluxo de atendimento</h2>
+        <div class="grade">
+            <div class="cartao">
+                <div class="passo_numero">1</div>
+                <h3>Abrir a conta</h3>
+                <p>O garçom cadastra o cliente com CPF, nome e número da conta.</p>
+            </div>
+            <div class="cartao">
+                <div class="passo_numero">2</div>
+                <h3>Lançar itens</h3>
+                <p>Os pedidos são registrados na conta a partir dos itens do cardápio.</p>
+            </div>
+            <div class="cartao">
+                <div class="passo_numero">3</div>
+                <h3>Preparar e entregar</h3>
+                <p>A cozinha e o balcão acompanham os pedidos e registram a entrega.</p>
+            </div>
+            <div class="cartao">
+                <div class="passo_numero">4</div>
+                <h3>Fechar a conta</h3>
+                <p>Os pagamentos são inseridos e a conta é encerrada com o total.</p>
+            </div>
+        </div>
+
+        <h2 class="secao_titulo">Perfis de acesso</h2>
+        <div class="grade">
+            <div class="cartao perfil">
+                <h3>Administrador</h3>
+                <p>Gerencia cardápio, tipos de item, usuários, configuração e relatórios.</p>
+            </div>
+            <div class="cartao perfil">
+                <h3>Garçom</h3>
+                <p>Abre contas, lança itens e realiza o fechamento.</p>
+            </div>
+            <div class="cartao perfil">
+                <h3>Cozinha</h3>
+                <p>Recebe os pedidos que vão para a cozinha e atualiza o status.</p>
+            </div>
+            <div class="cartao perfil">
+                <h3>Atendente</h3>
+                <p>Cuida dos pedidos do balcão e registra as entregas.</p>
+            </div>
+        </div>
+    </main>
 </body>
 </html>

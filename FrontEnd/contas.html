@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,27 +12,48 @@
     <link rel="stylesheet" href="css/modals.css">
 </head>
 <body>
-    <form id="form_pesquisa" class="barra_pesquisa">
-        <input type="text" id="busca_texto" placeholder="pesquisar" maxlength="255">
+    <main class="pagina">
+        <div class="barra_acoes">
+            <form id="form_pesquisa" class="barra_pesquisa">
+                <input type="text" id="busca_texto" placeholder="pesquisar" maxlength="255">
 
-        <select id="busca_campo">
-            <option value="">Todos os campos</option>
-            <option value="cpf">CPF</option>
-            <option value="nome">Nome</option>
-            <option value="celular">Celular</option>
-            <option value="numero">Número da conta</option>
-        </select>
+                <select id="busca_campo">
+                    <option value="">Todos os campos</option>
+                    <option value="cpf">CPF</option>
+                    <option value="nome">Nome</option>
+                    <option value="celular">Celular</option>
+                    <option value="numero">Número da conta</option>
+                </select>
 
-        <select id="busca_aberta">
-            <option value="">todas</option>
-            <option value="SIM">sim</option>
-            <option value="NAO">não</option>
-        </select>
+                <select id="busca_aberta">
+                    <option value="">todas</option>
+                    <option value="SIM">sim</option>
+                    <option value="NAO">não</option>
+                </select>
 
-        <button type="submit">Pesquisar</button>
-    </form>
+                <button type="submit">Pesquisar</button>
+            </form>
 
-    <button id="btn-abrir">Nova Conta</button>
+            <button id="btn-abrir">Nova Conta</button>
+        </div>
+
+        <div class="tabela_scroll">
+            <h2>Contas</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>CPF</th>
+                        <th>Nome</th>
+                        <th>Celular</th>
+                        <th>Numero</th>
+                        <th>Aberta?</th>
+                        <th>Comandos</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela_contas"></tbody>
+            </table>
+        </div>
+    </main>
 
     <div class="cadastro_modal" id="cadastro_modal">
         <div class="conteudo_modal">
@@ -56,23 +77,6 @@
                 <button type="submit" class="cadastrar" id="btn_salvar">Salvar</button>
             </form>
         </div>
-    </div>
-
-    <div class="tabela_scroll">
-        <table>
-            <h2>Contas</h2>
-            <thead>
-                <tr>
-                    <th>CPF</th>
-                    <th>Nome</th>
-                    <th>Celular</th>
-                    <th>Numero</th>
-                    <th>Aberta?</th>
-                    <th>Comandos</th>
-                </tr>
-            </thead>
-            <tbody id="tabela_contas"></tbody>
-        </table>
     </div>
 </body>
 </html>

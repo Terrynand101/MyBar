@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,35 +12,41 @@
     <script src="js/lancar-item.js" defer></script>
 </head>
 <body>
-    <h2>Registro de Itens em conta</h2>
-    <p>Conta <strong id="conta_numero"></strong> - <span id="conta_cpf"></span> - <span id="conta_nome"></span></p>
+    <main class="pagina">
+        <div>
+            <h2>Registro de Itens em conta</h2>
+            <p class="info_conta">Conta <strong id="conta_numero"></strong> - <span id="conta_cpf"></span> - <span id="conta_nome"></span></p>
+        </div>
 
-    <form id="form_item" class="barra_pesquisa">
-        <input type="text" name="codigoItem" list="lista_cardapio" maxlength="4" placeholder="Código do item" autocomplete="off">
-        <datalist id="lista_cardapio"></datalist>
-        <input type="text" id="item_descricao" placeholder="nome" readonly>
-        <input type="text" id="item_valor" placeholder="valor unitario" readonly>
-        <input type="number" name="quantidade" placeholder="quantidade" min="1" max="99" required>
-        <button type="submit">Inserir</button>
-    </form>
+        <form id="form_item" class="barra_pesquisa cartao">
+            <input type="text" name="codigoItem" list="lista_cardapio" maxlength="4" placeholder="Código do item" autocomplete="off">
+            <datalist id="lista_cardapio"></datalist>
+            <input type="text" id="item_descricao" placeholder="nome" readonly>
+            <input type="text" id="item_valor" placeholder="valor unitario" readonly>
+            <input type="number" name="quantidade" placeholder="quantidade" min="1" max="99" required>
+            <button type="submit">Inserir</button>
+        </form>
 
-    <div class="tabela_scroll">
-        <table>
-            <thead>
-                <tr>
-                    <th>Codigo</th>
-                    <th>descricao</th>
-                    <th>Quantidade</th>
-                    <th>Valor</th>
-                    <th>Comandos</th>
-                </tr>
-            </thead>
-            <tbody id="tabela_itens"></tbody>
-        </table>
-    </div>
+        <div class="tabela_scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Codigo</th>
+                        <th>Descrição</th>
+                        <th>Quantidade</th>
+                        <th>Valor</th>
+                        <th>Comandos</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela_itens"></tbody>
+            </table>
+        </div>
 
-    <button type="button" id="btn_salvar">Salvar</button>
-    <button type="button" id="btn_voltar">Voltar</button>
+        <div class="acoes_rodape">
+            <button type="button" id="btn_salvar">Salvar</button>
+            <button type="button" class="botao_secundario" id="btn_voltar">Voltar</button>
+        </div>
+    </main>
 
     <div class="cadastro_modal" id="modal_exclusao">
         <div class="conteudo_modal">

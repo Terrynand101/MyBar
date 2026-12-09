@@ -7,25 +7,11 @@
     <script src="js/config.js" defer></script>
     <script src="js/login.js" defer></script>
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        .login_caixa {
-            max-width: 340px;
-            margin: 80px auto;
-            padding: 24px 30px;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-        }
-        .login_caixa form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-    </style>
 </head>
-<body>
+<body class="pagina_login">
     <div class="login_caixa">
         <h2>MyBar</h2>
+        <p class="subtitulo">Entre com seus dados de acesso</p>
         <form id="form_login">
             <input type="text" name="codigo" placeholder="código" maxlength="4" inputmode="numeric">
             <input type="email" name="email" placeholder="e-mail">

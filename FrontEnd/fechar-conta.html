@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,109 +12,109 @@
     <script src="js/fechar-conta.js" defer></script>
 </head>
 <body>
-    <h1>Fechamento de Conta</h1>
+    <main class="pagina pagina_estreita">
+        <h1>Fechamento de Conta</h1>
 
-    <div>
-        <p><strong>Numero:</strong> <span id="conta_numero"></span></p>
-        <p><strong>CPF:</strong> <span id="conta_cpf"></span></p>
-        <p><strong>Nome:</strong> <span id="conta_nome"></span></p>
-        <p><strong>Valor Total:</strong> <span id="valor_total">R$ 0,00</span></p>
-        <p><strong>Total de Pagamentos:</strong> <span id="total_pagamentos">R$ 0,00</span></p>
-    </div>
+        <div class="cartao resumo_conta">
+            <p><strong>Numero</strong> <span id="conta_numero"></span></p>
+            <p><strong>CPF</strong> <span id="conta_cpf"></span></p>
+            <p><strong>Nome</strong> <span id="conta_nome"></span></p>
+            <p><strong>Valor Total</strong> <span id="valor_total">R$ 0,00</span></p>
+            <p><strong>Total de Pagamentos</strong> <span id="total_pagamentos">R$ 0,00</span></p>
+        </div>
 
-    <hr>
+        <div class="cartao">
+            <h3>Inserir pagamento</h3>
+            <form id="form_pagamento" class="form_linha">
+                <label>
+                    Valor Pago
+                    <input type="number" name="valor" step="0.01" min="0.01" required placeholder="0,00">
+                </label>
 
-    <form id="form_pagamento">
-        <label>
-            Valor Pago:
-            <input type="number" name="valor" step="0.01" min="0.01" required placeholder="0,00">
-        </label>
+                <label>
+                    Forma de Pagamento
+                    <select name="forma" required>
+                        <option value="">Selecione</option>
+                        <option value="CREDITO">Crédito</option>
+                        <option value="DEBITO">Débito</option>
+                        <option value="PIX">Pix</option>
+                        <option value="ESPECIE">Espécie</option>
+                        <option value="ENTREGA_ITENS">Entrega de Itens</option>
+                    </select>
+                </label>
 
-        <label>
-            Forma de Pagamento:
-            <select name="forma" required>
-                <option value="">Selecione</option>
-                <option value="CREDITO">Crédito</option>
-                <option value="DEBITO">Débito</option>
-                <option value="PIX">Pix</option>
-                <option value="ESPECIE">Espécie</option>
-                <option value="ENTREGA_ITENS">Entrega de Itens</option>
-            </select>
-        </label>
+                <button type="submit">Inserir</button>
+            </form>
+        </div>
 
-        <button type="submit">Inserir</button>
-    </form>
+        <div class="tabela_scroll">
+            <h2>Itens da Conta</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Codigo</th>
+                        <th>Descrição</th>
+                        <th>Quant</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
 
-    <hr>
+                <tbody id="tabela_itens"></tbody>
 
-    <h2>Itens da Conta</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Codigo</th>
-                <th>descricao</th>
-                <th>Quant</th>
-                <th>Valor</th>
-            </tr>
-        </thead>
+                <tfoot>
+                    <tr>
+                        <td colspan="3"><strong>Total</strong></td>
+                        <td id="total_itens"><strong>R$ 0,00</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
 
-        <tbody id="tabela_itens"></tbody>
+        <div id="secao_pagamentos" class="tabela_scroll" style="display: none;">
+            <h2>Pagamentos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Forma</th>
+                        <th>Valor</th>
+                        <th>Comandos</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela_pagamentos"></tbody>
+            </table>
+        </div>
 
-        <tfoot>
-            <tr>
-                <td colspan="3"><strong>Total</strong></td>
-                <td id="total_itens"><strong>R$ 0,00</strong></td>
-            </tr>
-        </tfoot>
-
-    </table>
-
-    <div id="secao_pagamentos" style="display: none;">
-        <h2>Pagamentos</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Forma</th>
-                    <th>Valor</th>
-                    <th>Comandos</th>
-                </tr>
-            </thead>
-            <tbody id="tabela_pagamentos"></tbody>
-        </table>
-    </div>
-
-    <br>
-
-    <div>
-        <label>
-            Código Garçom:
-            <input type="text" id="codigo_garcom" maxlength="4" inputmode="numeric" placeholder="0000">
-        </label>
-        <label>
-            Senha:
-            <input type="password" id="senha_garcom" maxlength="4" inputmode="numeric" placeholder="0000">
-        </label>
-    </div>
-
-    <br>
-
-    <button id="btn_concluir" type="button">Concluir Pagamento</button>
-    <button type="button" onclick="location.href='contas.html'">Voltar</button>
-
-    <div id="modal_exclusao" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center;">
-        <form id="form_exclusao" style="background: #ffff; padding: 20px;">
+        <div class="cartao acoes_rodape">
             <label>
-                Codigo Admin
-                <input type="text" name="usuario" maxlength="4" inputmode="numeric" required>
+                Código Garçom
+                <input type="text" id="codigo_garcom" maxlength="4" inputmode="numeric" placeholder="0000">
             </label>
             <label>
-                Senha:
-                <input type="password" name="senha" maxlength="4" inputmode="numeric" required>
+                Senha
+                <input type="password" id="senha_garcom" maxlength="4" inputmode="numeric" placeholder="0000">
             </label>
+            <button id="btn_concluir" type="button">Concluir Pagamento</button>
+            <button type="button" class="botao_secundario" onclick="location.href='contas.html'">Voltar</button>
+        </div>
+    </main>
 
-            <button type="submit">Confirmar</button>
-            <button type="button" id="fechar_exclusao">Cancelar</button>
-        </form>
+    <div id="modal_exclusao" class="cadastro_modal">
+        <div class="conteudo_modal">
+            <h2>Confirmação do Administrador</h2>
+            <form id="form_exclusao">
+                <label>
+                    Codigo Admin
+                    <input type="text" name="usuario" maxlength="4" inputmode="numeric" required>
+                </label>
+                <label>
+                    Senha
+                    <input type="password" name="senha" maxlength="4" inputmode="numeric" required>
+                </label>
+
+                <button type="submit">Confirmar</button>
+                <button type="button" class="botao_secundario" id="fechar_exclusao">Cancelar</button>
+            </form>
+        </div>
     </div>
 </body>
 </html>

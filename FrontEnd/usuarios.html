@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,19 +12,38 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <form id="form_pesquisa" class="form_pesquisa">
-        <input type="text" id="busca_nome" placeholder="pesquisar por nome" maxlength="255">
-        <select id="busca_tipo">
-            <option value="">Todos os tipos</option>
-            <option value="ADMINISTRADOR">Administrador</option>
-            <option value="COZINHA">Cozinha</option>
-            <option value="GARCOM">Garçom</option>
-            <option value="ATENDENTE">Atendente</option>
-        </select>
-        <button type="submit">pesquisar</button>
-    </form>
+    <main class="pagina">
+        <div class="barra_acoes">
+            <form id="form_pesquisa" class="form_pesquisa">
+                <input type="text" id="busca_nome" placeholder="pesquisar por nome" maxlength="255">
+                <select id="busca_tipo">
+                    <option value="">Todos os tipos</option>
+                    <option value="ADMINISTRADOR">Administrador</option>
+                    <option value="COZINHA">Cozinha</option>
+                    <option value="GARCOM">Garçom</option>
+                    <option value="ATENDENTE">Atendente</option>
+                </select>
+                <button type="submit">Pesquisar</button>
+            </form>
 
-    <button id="btn-abrir">Cadastrar Usuario</button>
+            <button id="btn-abrir">Cadastrar Usuario</button>
+        </div>
+
+        <div class="tabela_scroll">
+            <h2>Usuarios</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nome</th>
+                        <th>Tipo</th>
+                        <th>Comandos</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela_usuarios"></tbody>
+            </table>
+        </div>
+    </main>
 
     <div class="cadastro_modal" id="cadastro_modal">
         <div class="conteudo_modal">
@@ -45,21 +64,5 @@
             </form>
         </div>
     </div>
-
-    <div class="tabela_scroll">
-        <table>
-            <h2>Usuarios</h2>
-            <thead>
-                <tr>
-                    <th>Código</th>
-                    <th>Nome</th>
-                    <th>Tipo</th>
-                    <th>Comandos</th>
-                </tr>
-            </thead>
-            <tbody id="tabela_usuarios"></tbody>
-        </table>
-    </div>
-
 </body>
 </html>
