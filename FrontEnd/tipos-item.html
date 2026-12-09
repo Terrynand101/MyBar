@@ -1,15 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tipos de Item</title>
     <script src="js/config.js" defer></script>
-    <script src="js/menu.js" defer></script>
     <script src="js/tipos-item.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <link rel="stylesheet" href="css/usuarios.css">
+    <link rel="stylesheet" href="css/modals.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
+    <form id="form_pesquisa" class="form_pesquisa">
+        <input type="text" id="busca_descricao" placeholder="pesquisar por descrição" maxlength="255">
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    <button id="btn_novo">Novo Tipo</button>
+
+    <div class="cadastro_modal" id="cadastro_modal">
+        <div class="conteudo_modal">
+            <h2 id="titulo_modal">Novo Tipo</h2>
+            <span class="close" id="btn_fechar">&times;</span>
+            <form id="form_tipo">
+                <input type="text" name="codigo" placeholder="código (4 dígitos)" maxlength="4" inputmode="numeric">
+                <input type="text" name="descricao" placeholder="descrição" maxlength="45">
+                <input type="number" name="gorjeta" placeholder="gorjeta (%)" step="0.01" min="0" max="100">
+                <select name="cozinha">
+                    <option value="">Vai para a cozinha?</option>
+                    <option value="true">Sim</option>
+                    <option value="false">Não</option>
+                </select>
+                <button type="submit" id="btn_salvar">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="cadastro_modal" id="modal_admin">
+        <div class="conteudo_modal">
+            <h2>Confirmação do Administrador</h2>
+            <span class="close" id="fechar_admin">&times;</span>
+            <form id="form_admin">
+                <input type="text" name="usuario" placeholder="Código do administrador" maxlength="4" inputmode="numeric" required>
+                <input type="password" name="senha" placeholder="Senha" maxlength="4" inputmode="numeric" required>
+                <button type="submit">Confirmar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="tabela_scroll">
+        <table>
+            <h2>Tipos de Item</h2>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Descrição</th>
+                    <th>Cozinha?</th>
+                    <th>Gorjeta</th>
+                    <th>Comandos</th>
+                </tr>
+            </thead>
+            <tbody id="tabela_tipos"></tbody>
+        </table>
+    </div>
 </body>
 </html>
